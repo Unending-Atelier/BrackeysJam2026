@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d12r6g3bhvapi"]
+
+[ext_resource type="PackedScene" uid="uid://cuqvstsx4jeci" path="res://scene/player.tscn" id="1_5kiuu"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5kiuu"]
+size = Vector2(5, 5)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_dbls1"]
+
+[node name="Game" type="Node3D" unique_id=452292267]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=386940516]
+transform = Transform3D(1, 0, 0, 0, 0.89509785, 0.44586977, 0, -0.44586977, 0.89509785, 0, 1.6804583, 2.5224886)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=40417009]
+transform = Transform3D(1, 0, 0, 0, 0.9636864, 0.26703656, 0, -0.26703656, 0.9636864, 0, 1.5314645, 1.6420089)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2020309761]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=194852011]
+mesh = SubResource("PlaneMesh_5kiuu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=679354683]
+shape = SubResource("WorldBoundaryShape3D_dbls1")
+
+[node name="Player" parent="." unique_id=526541635 instance=ExtResource("1_5kiuu")]
