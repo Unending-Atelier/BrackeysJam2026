@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cuqvstsx4jeci"]
+
+[ext_resource type="PackedScene" uid="uid://cia8vxq8p4a00" path="res://asset/placeholder_character.glb" id="1_xo3ru"]
+
+[node name="Player" type="Node3D" unique_id=636695506]
+
+[node name="placeholder_character" parent="." unique_id=402519944 instance=ExtResource("1_xo3ru")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1013768539]
+transform = Transform3D(1, 0, 0, 0, 0.97737163, 0.21152951, 0, -0.21152951, 0.97737163, 0, 1.6951923, 1.6686225)
