@@ -11,7 +11,7 @@ script = ExtResource("1_hjaqi")
 [node name="placeholder_character" parent="." unique_id=402519944 instance=ExtResource("1_xo3ru")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="placeholder_character/Armature_006" parent_id_path=PackedInt32Array(402519944, 1973733091) index="0" unique_id=739858148]
+[node name="Skeleton3D" parent="placeholder_character/Armature_006" parent_id_path=PackedInt32Array(402519944, 259096014) index="0" unique_id=2107498622]
 bones/0/position = Vector3(-0.67746174, 0.35082087, -90.29109)
 bones/0/rotation = Quaternion(-0.66626525, -0.3221846, 0.2682292, 0.6167179)
 bones/1/rotation = Quaternion(-0.046229318, 0.00014098291, 0.012541226, 0.9988522)
@@ -110,7 +110,13 @@ bones/61/rotation = Quaternion(-0.36481044, -0.03040531, -0.052614972, 0.9290966
 bones/62/rotation = Quaternion(0.68306667, 0.070608824, 0.10344349, 0.71953726)
 bones/63/rotation = Quaternion(0.22796074, 0.032118954, 0.015253146, 0.97302085)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1160307271]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1540808408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.020674, 0)
+shape = SubResource("CapsuleShape3D_fvtld")
+
+[node name="InteractableObjectCollision" type="Area3D" parent="." unique_id=1925350367]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjectCollision" unique_id=1160307271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.020674, 0)
 shape = SubResource("CapsuleShape3D_fvtld")
 
