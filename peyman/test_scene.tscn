@@ -1,9 +1,709 @@
 [gd_scene format=3 uid="uid://d4hj7qswbjxw6"]
 
 [ext_resource type="PackedScene" uid="uid://d12r6g3bhvapi" path="res://scene/game.tscn" id="1_dla5s"]
+[ext_resource type="Script" uid="uid://dweniqqxaoxwo" path="res://peyman/area_script.gd" id="2_78lp7"]
+[ext_resource type="Script" uid="uid://542fum4efkft" path="res://peyman/grid_puzzle.gd" id="2_q17rd"]
+[ext_resource type="Script" uid="uid://bsliknx0wt3uy" path="res://peyman/button_script.gd" id="4_xj2ql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q17rd"]
+size = Vector2(26, 594)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_78lp7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q17rd"]
+radius = 34.058773
+
+[sub_resource type="LabelSettings" id="LabelSettings_q17rd"]
+font_size = 32
 
 [node name="TestScene" type="Node3D" unique_id=1989428874]
 
 [node name="Game" parent="." unique_id=452292267 instance=ExtResource("1_dla5s")]
+
+[node name="Button" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="0" unique_id=927835839]
+visible = false
+
+[node name="areas" type="Node" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="1" unique_id=2089850196]
+
+[node name="Area2D1" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=880384136]
+position = Vector2(541, 289)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D1" unique_id=1719536653]
+position = Vector2(35, -304)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D9" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=402016378]
+position = Vector2(713.00006, 398)
+rotation = 2.3561945
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D9" unique_id=963492823]
+position = Vector2(35, -304)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D10" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1410034411]
+position = Vector2(678.00006, 195.99997)
+rotation = 0.7853982
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D10" unique_id=381774061]
+position = Vector2(35, -304)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D11" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1827027525]
+position = Vector2(439, 266)
+rotation = -0.7853982
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D11" unique_id=684439038]
+position = Vector2(35, -304)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D12" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=443303894]
+position = Vector2(474, 452)
+rotation = -2.3561945
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D12" unique_id=768074378]
+position = Vector2(35, -304)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D13" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=551749750]
+position = Vector2(881, 452)
+rotation = -1.5707964
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D13" unique_id=1359628422]
+position = Vector2(35, -304)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D14" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1929585156]
+position = Vector2(881, 266)
+rotation = -1.5707964
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D14" unique_id=1351290108]
+position = Vector2(35, -304)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D2" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1904168664]
+position = Vector2(439, 475)
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D2" unique_id=695217667]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D3" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=707922664]
+position = Vector2(643, 475)
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D3" unique_id=1395040112]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D4" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=2087655487]
+position = Vector2(745, 475)
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D4" unique_id=217442038]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D5" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=233043007]
+position = Vector2(847, 475)
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D5" unique_id=660391028]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D6" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=2033150061]
+position = Vector2(337, 475)
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D6" unique_id=1475754194]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D7" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1355372372]
+position = Vector2(235, 475)
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D7" unique_id=1837778922]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D8" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=2093703237]
+position = Vector2(541, 821)
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D8" unique_id=83244494]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D15" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=991019291]
+position = Vector2(439, 568)
+rotation = 1.5707964
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D15" unique_id=2066176541]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D16" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1697239540]
+position = Vector2(439, 475)
+rotation = 1.5707964
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D16" unique_id=69161146]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D17" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1003193194]
+position = Vector2(439, 103)
+rotation = 1.5707964
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D17" unique_id=1797718475]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D18" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1167302711]
+position = Vector2(439, 10)
+rotation = 1.5707964
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D18" unique_id=890524576]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D19" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=565040451]
+position = Vector2(39, 289)
+rotation = 1.5707964
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D19" unique_id=26625543]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D20" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=1712916020]
+position = Vector2(780, 289)
+rotation = 1.5707964
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D20" unique_id=1977345611]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Area2D21" type="Area2D" parent="Game/CanvasLayer/areas" unique_id=895351121]
+position = Vector2(780, 289)
+rotation = 1.5707964
+collision_layer = 0
+monitorable = false
+script = ExtResource("2_78lp7")
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="Game/CanvasLayer/areas/Area2D21" unique_id=694939451]
+position = Vector2(35, -149)
+shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="Panel" type="Panel" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="2" unique_id=916794577]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="Game/CanvasLayer/Panel" unique_id=1458400731 node_paths=PackedStringArray("label", "areas")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.0
+offset_top = -314.0
+offset_right = 341.0
+offset_bottom = 314.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 23
+columns = 7
+script = ExtResource("2_q17rd")
+label = NodePath("../Label")
+areas = NodePath("../../areas")
+
+[node name="Button4" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=273091911]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button4" unique_id=1336414698]
+position = Vector2(32, 34)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button4/CharacterBody2D" unique_id=1593332063]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button5" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1187968740]
+layout_mode = 2
+
+[node name="Button53" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=257852076]
+layout_mode = 2
+
+[node name="Button7" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=347702912]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D2" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button7" unique_id=1897222947]
+position = Vector2(33, 34)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button7/CharacterBody2D2" unique_id=985665780]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button8" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=192244471]
+layout_mode = 2
+
+[node name="Button9" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1159236789]
+layout_mode = 2
+
+[node name="Button10" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1160829189]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D3" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button10" unique_id=1633269425]
+position = Vector2(34, 34)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button10/CharacterBody2D3" unique_id=2111107206]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button11" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=801047006]
+layout_mode = 2
+
+[node name="Button12" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1176850369]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D4" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button12" unique_id=1726064478]
+position = Vector2(33, 33)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button12/CharacterBody2D4" unique_id=1408438301]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button13" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1307421487]
+layout_mode = 2
+
+[node name="Button14" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=742865530]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D5" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button14" unique_id=1518252412]
+position = Vector2(33, 33)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button14/CharacterBody2D5" unique_id=957860914]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button15" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1779384246]
+layout_mode = 2
+
+[node name="Button16" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=673438277]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D6" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button16" unique_id=1461176326]
+position = Vector2(35, 33)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button16/CharacterBody2D6" unique_id=85327591]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button17" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1721144277]
+layout_mode = 2
+
+[node name="Button18" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=290639303]
+layout_mode = 2
+
+[node name="Button19" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1146038193]
+layout_mode = 2
+
+[node name="Button20" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1433810623]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D7" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button20" unique_id=1843741011]
+position = Vector2(35, 31)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button20/CharacterBody2D7" unique_id=1967788831]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button21" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=251730661]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D8" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button21" unique_id=1892216507]
+position = Vector2(33, 31)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button21/CharacterBody2D8" unique_id=1578493958]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button22" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=731395488]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D9" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button22" unique_id=916522795]
+position = Vector2(33, 31)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button22/CharacterBody2D9" unique_id=1144660622]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button23" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=379021853]
+layout_mode = 2
+
+[node name="Button24" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=595305256]
+layout_mode = 2
+
+[node name="Button25" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1544912728]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D10" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button25" unique_id=1844763420]
+position = Vector2(32, 37)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button25/CharacterBody2D10" unique_id=2126815755]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button26" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1924246002]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D11" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button26" unique_id=826048928]
+position = Vector2(33, 37)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button26/CharacterBody2D11" unique_id=1329063589]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button27" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=2030456740]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D12" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button27" unique_id=1157862706]
+position = Vector2(35, 37)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button27/CharacterBody2D12" unique_id=1679280626]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button28" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1040695741]
+layout_mode = 2
+
+[node name="Button29" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1499660348]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D13" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button29" unique_id=111904306]
+position = Vector2(33, 37)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button29/CharacterBody2D13" unique_id=1228742795]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button30" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1887410834]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D14" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button30" unique_id=1562043223]
+position = Vector2(35, 37)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button30/CharacterBody2D14" unique_id=1006140995]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button31" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=74613893]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D15" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button31" unique_id=1722646997]
+position = Vector2(34, 37)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button31/CharacterBody2D15" unique_id=742550645]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button32" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=426824225]
+layout_mode = 2
+
+[node name="Button33" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1648715054]
+layout_mode = 2
+
+[node name="Button34" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=92860687]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D16" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button34" unique_id=1525575175]
+position = Vector2(35, 32)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button34/CharacterBody2D16" unique_id=1106692523]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button35" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1411883630]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D17" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button35" unique_id=1085143045]
+position = Vector2(35, 32)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button35/CharacterBody2D17" unique_id=986873041]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button36" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=920743992]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D18" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button36" unique_id=1261700489]
+position = Vector2(33, 32)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button36/CharacterBody2D18" unique_id=1363110829]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button37" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=737425679]
+layout_mode = 2
+
+[node name="Button38" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=288992024]
+layout_mode = 2
+
+[node name="Button39" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=679924919]
+layout_mode = 2
+
+[node name="Button40" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1963196245]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D19" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button40" unique_id=579634780]
+position = Vector2(33, 35)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button40/CharacterBody2D19" unique_id=320987946]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button41" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=472867382]
+layout_mode = 2
+
+[node name="Button42" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1236493457]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D20" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button42" unique_id=830512066]
+position = Vector2(33, 35)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button42/CharacterBody2D20" unique_id=2145073275]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button43" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=6437839]
+layout_mode = 2
+
+[node name="Button44" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=533622884]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D21" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button44" unique_id=216422001]
+position = Vector2(35, 35)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button44/CharacterBody2D21" unique_id=505351466]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button45" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=321465900]
+layout_mode = 2
+
+[node name="Button46" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=773394833]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D22" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button46" unique_id=2121484405]
+position = Vector2(32, 35)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button46/CharacterBody2D22" unique_id=664854884]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button47" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1385659773]
+layout_mode = 2
+
+[node name="Button48" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1557433377]
+layout_mode = 2
+
+[node name="Button49" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1237553369]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D23" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button49" unique_id=760522490]
+position = Vector2(35, 35)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button49/CharacterBody2D23" unique_id=105539692]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Button50" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1753340060]
+layout_mode = 2
+
+[node name="Button51" type="Control" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1840022924]
+layout_mode = 2
+
+[node name="Button52" type="Button" parent="Game/CanvasLayer/Panel/GridContainer" unique_id=1173955956]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+icon = SubResource("PlaceholderTexture2D_78lp7")
+expand_icon = true
+script = ExtResource("4_xj2ql")
+
+[node name="CharacterBody2D24" type="CharacterBody2D" parent="Game/CanvasLayer/Panel/GridContainer/Button52" unique_id=561675071]
+position = Vector2(34, 35)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/CanvasLayer/Panel/GridContainer/Button52/CharacterBody2D24" unique_id=1968469832]
+shape = SubResource("CircleShape2D_q17rd")
+
+[node name="Label" type="Label" parent="Game/CanvasLayer/Panel" unique_id=1520263268]
+layout_mode = 0
+offset_top = 136.0
+offset_right = 314.0
+offset_bottom = 266.0
+text = "waiting for player ... "
+label_settings = SubResource("LabelSettings_q17rd")
 
 [editable path="Game"]
