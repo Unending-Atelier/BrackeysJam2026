@@ -5,3 +5,5 @@
 [node name="TestScene" type="Node3D" unique_id=1989428874]
 
 [node name="Game" parent="." unique_id=452292267 instance=ExtResource("1_dla5s")]
+
+[editable path="Game"]
