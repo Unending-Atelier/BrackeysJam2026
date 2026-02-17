@@ -12,9 +12,6 @@ size = Vector2(5, 5)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=386940516]
 transform = Transform3D(1, 0, 0, 0, 0.89509785, 0.44586977, 0, -0.44586977, 0.89509785, 0, 1.6804583, 2.5224886)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=40417009]
-transform = Transform3D(1, 0, 0, 0, 0.9636864, 0.26703656, 0, -0.26703656, 0.9636864, 0, 1.5314645, 1.6420089)
-
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2020309761]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=194852011]
@@ -24,3 +21,7 @@ mesh = SubResource("PlaneMesh_5kiuu")
 shape = SubResource("WorldBoundaryShape3D_dbls1")
 
 [node name="Player" parent="." unique_id=526541635 instance=ExtResource("1_5kiuu")]
+transform = Transform3D(-4.3711392e-08, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, -4.3711392e-08, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=40417009]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 1.531, 0)

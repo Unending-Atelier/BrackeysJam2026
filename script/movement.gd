@@ -1,21 +1,30 @@
 extends CharacterBody3D
 
-@export var speed = 14
+@export var speed = 10
+@export var jump_height := 1.5
+@export var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 
 var target_velocity = Vector3.ZERO
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(_delta: float) -> void:
+# Called every physics frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
 	var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
-	var direction = (transform.basis * Vector3(raw_input.x, 0, raw_input.y)).normalized()
+	var direction = (transform.basis * Vector3(0, raw_input.y, -raw_input.x)).normalized()
 
-	if direction:
+	if direction != Vector3.ZERO:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
+
+	if is_on_floor():
+		velocity.y = 0
+		if Input.is_action_just_pressed("jump"):
+			velocity.y = sqrt(2 * gravity * jump_height)
+	else:
+		velocity.y -= gravity * delta
 
 	move_and_slide()
