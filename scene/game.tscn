@@ -10,7 +10,7 @@ size = Vector2(5, 5)
 [node name="Game" type="Node3D" unique_id=452292267]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=386940516]
-transform = Transform3D(1, 0, 0, 0, 0.89509785, 0.44586977, 0, -0.44586977, 0.89509785, 0, 1.6804583, 2.5224886)
+transform = Transform3D(-1, 3.900785e-08, -7.823765e-08, 0, 0.89493436, 0.4461978, 8.742278e-08, 0.4461978, -0.89493436, 0.003014803, 2.2161102, -3.620188)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2020309761]
 
