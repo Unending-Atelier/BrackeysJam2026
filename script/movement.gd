@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @export var speed = 10
-@export var jump_height := 1.5
+@export var jump_height := 2.0
 @export var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 
 var target_velocity = Vector3.ZERO
@@ -25,6 +25,6 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = sqrt(2 * gravity * jump_height)
 	else:
-		velocity.y -= gravity * delta
+		velocity.y -= 2 *gravity * delta
 
 	move_and_slide()

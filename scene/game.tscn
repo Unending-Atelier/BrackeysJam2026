@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d12r6g3bhvapi"]
 
 [ext_resource type="PackedScene" uid="uid://cuqvstsx4jeci" path="res://scene/player.tscn" id="1_5kiuu"]
+[ext_resource type="PackedScene" uid="uid://b2mdy4sj2srcj" path="res://scene/Portal.tscn" id="2_dbls1"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_5kiuu"]
 size = Vector2(5, 5)
@@ -25,3 +26,6 @@ transform = Transform3D(-4.3711392e-08, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, -4
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=40417009]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 1.531, 0)
+
+[node name="Portal" parent="." unique_id=1243503587 instance=ExtResource("2_dbls1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9857522, 0, 0.5530889)
