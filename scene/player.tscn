@@ -11,7 +11,7 @@ script = ExtResource("1_hjaqi")
 [node name="placeholder_character" parent="." unique_id=402519944 instance=ExtResource("1_xo3ru")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="placeholder_character/Armature_006" parent_id_path=PackedInt32Array(402519944, 259096014) index="0" unique_id=2107498622]
+[node name="Skeleton3D" parent="placeholder_character/Armature_006" parent_id_path=PackedInt32Array(402519944, 995681460) index="0" unique_id=655972513]
 bones/0/position = Vector3(-0.67746174, 0.35082087, -90.29109)
 bones/0/rotation = Quaternion(-0.66626525, -0.3221846, 0.2682292, 0.6167179)
 bones/1/rotation = Quaternion(-0.046229318, 0.00014098291, 0.012541226, 0.9988522)
