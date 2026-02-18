@@ -2,8 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cuqvstsx4jeci" path="res://scene/player.tscn" id="1_5kiuu"]
 [ext_resource type="PackedScene" uid="uid://b2mdy4sj2srcj" path="res://scene/Portal.tscn" id="2_dbls1"]
-[ext_resource type="Script" uid="uid://lqu1u6wnuhhb" path="res://peyman/raycast.gd" id="3_xwcet"]
-[ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="4_p1ry8"]
+[ext_resource type="PackedScene" uid="uid://c4o214bo6lqmw" path="res://scene/raycast.tscn" id="3_xwcet"]
 [ext_resource type="PackedScene" uid="uid://c7jfxefpq4yw3" path="res://scene/dialogue.tscn" id="5_p1ry8"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_5kiuu"]
@@ -35,17 +34,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 1
 [node name="Portal" parent="." unique_id=1243503587 instance=ExtResource("2_dbls1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9857522, 0, 0.5530889)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=671363318 node_paths=PackedStringArray("cam", "raycast")]
-script = ExtResource("3_xwcet")
+[node name="RayCast" parent="." unique_id=382159073 node_paths=PackedStringArray("cam", "raycast") instance=ExtResource("3_xwcet")]
 cam = NodePath("../Player/Camera3D")
 raycast = NodePath("../Player/Camera3D/RayCast3D")
-
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=927835839]
-anchors_preset = -1
-anchor_right = 0.11805555
-anchor_bottom = 0.20987654
-pivot_offset = Vector2(67, 67)
-icon = ExtResource("4_p1ry8")
-metadata/_edit_use_anchors_ = true
+hide = true
 
 [node name="DialogueLayer" parent="." unique_id=270631232 instance=ExtResource("5_p1ry8")]

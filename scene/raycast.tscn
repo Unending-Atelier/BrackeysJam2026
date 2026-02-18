@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c4o214bo6lqmw"]
+
+[ext_resource type="Script" uid="uid://lqu1u6wnuhhb" path="res://peyman/raycast.gd" id="1_yluaj"]
+[ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="2_dl5tk"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=382159073]
+script = ExtResource("1_yluaj")
+
+[node name="Button" type="Button" parent="." unique_id=227902781]
+anchors_preset = -1
+anchor_right = 0.11805555
+anchor_bottom = 0.20987654
+pivot_offset = Vector2(67, 67)
+icon = ExtResource("2_dl5tk")
+metadata/_edit_use_anchors_ = true

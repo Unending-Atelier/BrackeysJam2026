@@ -6,9 +6,9 @@ var raycast_result: Dictionary
 @export var cam: Camera3D 
 @export var raycast: RayCast3D 
 @export var raycast_length := 5
-
 @onready var button: Button = $Button
-
+@export var hide := false
+ 
 func update_raycast_target() -> Dictionary:
 	var ray_origin: Vector3 = cam.project_ray_origin(mouse_pos)
 	var ray_dir: Vector3 = cam.project_ray_normal(mouse_pos).normalized()
@@ -24,6 +24,7 @@ func update_raycast_target() -> Dictionary:
  
 func _ready() -> void:
 	button.pressed.connect(on_button_pressed)
+	button.visible = !hide
 
 func on_button_pressed():
 	if raycast_result.has("collider"): 
@@ -32,6 +33,8 @@ func on_button_pressed():
 			printt("this collision is: ", collider)
   
 func _process(delta: float) -> void:
+	if hide: return 
+ 
 	mouse_pos = get_viewport().get_mouse_position()
 	raycast_result = update_raycast_target()
 	#printt("raycast_result: ", raycast_result)
