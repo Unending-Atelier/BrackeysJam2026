@@ -1,3 +1,11 @@
 {
-	
+	"start" : {
+		"text": "Hello world",
+		"name": "NPC",
+		"next": "A"
+	},
+	"A" : {
+		"text": "You too",
+		"name": "NPC B"
+	}
 }

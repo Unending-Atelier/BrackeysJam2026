@@ -1,25 +1,39 @@
 [gd_scene format=3 uid="uid://c7jfxefpq4yw3"]
 
-[node name="Dialogue" type="Control" unique_id=2078469486]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
+[ext_resource type="Script" uid="uid://od57l8kooeod" path="res://dialogue/DialogueSystem.gd" id="1_ilexf"]
+
+[node name="DialogueLayer" type="CanvasLayer" unique_id=270631232]
+process_mode = 3
+script = ExtResource("1_ilexf")
+jsonsrc = "res://dialogue/sample.json"
+
+[node name="BG" type="ColorRect" parent="." unique_id=592846217]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -415.0
+offset_top = -172.0
+offset_right = 415.0
+offset_bottom = -11.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+color = Color(0.12941177, 0.12941177, 0.12941177, 0.6627451)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270631232]
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=592846217]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="CanvasLayer/ColorRect" unique_id=1324747475]
+[node name="Name" type="Label" parent="BG" unique_id=1324747475]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 19.0
+offset_top = 16.0
+offset_right = 66.0
+offset_bottom = 39.0
+text = "Name"
 
-[node name="Label2" type="Label" parent="CanvasLayer/ColorRect" unique_id=309219152]
+[node name="Text" type="Label" parent="BG" unique_id=309219152]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_top = 30.0
+offset_right = 828.0
+offset_bottom = 157.0
+text = "Text"
+horizontal_alignment = 1
+vertical_alignment = 1
