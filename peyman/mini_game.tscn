@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cm2ligtydkr62"]
+
+[ext_resource type="Script" uid="uid://llef2k6u2qpu" path="res://peyman/reset.gd" id="1_okgpa"]
+
+[node name="mini_game" type="Button" unique_id=449330493]
+offset_left = 286.0
+offset_top = 33.0
+offset_right = 411.0
+offset_bottom = 96.0
+text = "reset"
+script = ExtResource("1_okgpa")
+
+[node name="Label" type="Label" parent="." unique_id=1975983291]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.3650794
+metadata/_edit_use_anchors_ = true

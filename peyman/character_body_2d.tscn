@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://fin114ge735d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q17rd"]
+radius = 34.058773
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1236423099]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=698679017]
+shape = SubResource("CircleShape2D_q17rd")

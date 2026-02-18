@@ -3,15 +3,11 @@ extends CharacterBody3D
 @export var speed = 10
 @export var jump_height := 2.0
 @export var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
-
 var target_velocity = Vector3.ZERO
-
 
 # Called every physics frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	
 	var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-
 	var direction = (transform.basis * Vector3(0, raw_input.y, -raw_input.x)).normalized()
 
 	if direction != Vector3.ZERO:
