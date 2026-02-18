@@ -1,3 +1,4 @@
+# Reference: https://www.youtube.com/watch?v=fDluokY4Qr8
 extends CharacterBody3D
 
 
@@ -20,8 +21,8 @@ func _physics_process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("click_move"):
+		pass
 		
 func move_to_mouse() -> void:
 	var mous_pos: Vector2 = get_viewport().get_mouse_position()
 	var from: Vector3
- =
