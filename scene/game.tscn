@@ -26,17 +26,14 @@ shape = SubResource("WorldBoundaryShape3D_dbls1")
 [node name="Player" parent="." unique_id=526541635 instance=ExtResource("1_5kiuu")]
 transform = Transform3D(-4.3711392e-08, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, -4.3711392e-08, 0, 0, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=40417009]
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=40417009 groups=["cam"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 1.531, 0)
 
-[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=2132445692]
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=2132445692 groups=["ray"]]
 
 [node name="Portal" parent="." unique_id=1243503587 instance=ExtResource("2_dbls1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9857522, 0, 0.5530889)
 
-[node name="RayCast" parent="." unique_id=382159073 node_paths=PackedStringArray("cam", "raycast") instance=ExtResource("3_xwcet")]
-cam = NodePath("../Player/Camera3D")
-raycast = NodePath("../Player/Camera3D/RayCast3D")
-hide = true
+[node name="RayCast" parent="." unique_id=382159073 instance=ExtResource("3_xwcet")]
 
 [node name="DialogueLayer" parent="." unique_id=270631232 instance=ExtResource("5_p1ry8")]
