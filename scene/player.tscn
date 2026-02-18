@@ -5,7 +5,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fvtld"]
 
-[node name="Player" type="CharacterBody3D" unique_id=526541635]
+[node name="Player" type="CharacterBody3D" unique_id=526541635 groups=["player"]]
 script = ExtResource("1_hjaqi")
 
 [node name="placeholder_character" parent="." unique_id=402519944 instance=ExtResource("1_xo3ru")]

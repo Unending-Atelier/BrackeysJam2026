@@ -2,14 +2,32 @@
 
 [ext_resource type="Script" uid="uid://lqu1u6wnuhhb" path="res://peyman/raycast.gd" id="1_yluaj"]
 [ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="2_dl5tk"]
+[ext_resource type="Script" uid="uid://llef2k6u2qpu" path="res://peyman/reset.gd" id="3_dl5tk"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=382159073]
 script = ExtResource("1_yluaj")
 
-[node name="Button" type="Button" parent="." unique_id=227902781]
+[node name="ray" type="Button" parent="." unique_id=227902781]
 anchors_preset = -1
 anchor_right = 0.11805555
 anchor_bottom = 0.20987654
 pivot_offset = Vector2(67, 67)
 icon = ExtResource("2_dl5tk")
+metadata/_edit_use_anchors_ = true
+
+[node name="reset" type="Button" parent="." unique_id=449330493]
+anchors_preset = -1
+anchor_left = 0.022569444
+anchor_top = 0.4367284
+anchor_right = 0.1310764
+anchor_bottom = 0.5339506
+text = "reset"
+script = ExtResource("3_dl5tk")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="reset" unique_id=1975983291]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.3650794
 metadata/_edit_use_anchors_ = true
