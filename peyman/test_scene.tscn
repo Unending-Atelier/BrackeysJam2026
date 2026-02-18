@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4hj7qswbjxw6"]
 
 [ext_resource type="PackedScene" uid="uid://d12r6g3bhvapi" path="res://scene/game.tscn" id="1_dla5s"]
-[ext_resource type="Script" uid="uid://llef2k6u2qpu" path="res://peyman/reset.gd" id="3_78lp7"]
+[ext_resource type="PackedScene" uid="uid://cm2ligtydkr62" path="res://peyman/mini_game.tscn" id="2_q17rd"]
 
 [node name="TestScene" type="Node3D" unique_id=1989428874]
 
@@ -10,19 +10,6 @@
 [node name="Button" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="0" unique_id=927835839]
 visible = false
 
-[node name="reset" type="Button" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="1" unique_id=818956627]
-offset_left = 286.0
-offset_top = 33.0
-offset_right = 411.0
-offset_bottom = 96.0
-text = "reset"
-script = ExtResource("3_78lp7")
-
-[node name="Label" type="Label" parent="Game/CanvasLayer/reset" unique_id=705547871]
-layout_mode = 0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.3650794
-metadata/_edit_use_anchors_ = true
+[node name="mini_game" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="1" unique_id=449330493 instance=ExtResource("2_q17rd")]
 
 [editable path="Game"]
