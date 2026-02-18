@@ -39,3 +39,6 @@ metadata/_edit_use_anchors_ = true
 [node name="message" type="Label" parent="reset/VBoxContainer" unique_id=1576202998]
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="move_to_timer" type="Timer" parent="." unique_id=1639580484]
+wait_time = 0.1
