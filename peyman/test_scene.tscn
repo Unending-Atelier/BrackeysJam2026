@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://d4hj7qswbjxw6"]
 
 [ext_resource type="PackedScene" uid="uid://d12r6g3bhvapi" path="res://scene/game.tscn" id="1_dla5s"]
+[ext_resource type="PackedScene" uid="uid://dykenir4e746q" path="res://peyman/mini_game.tscn" id="2_q17rd"]
 
 [node name="TestScene" type="Node3D" unique_id=1989428874]
 
 [node name="Game" parent="." unique_id=452292267 instance=ExtResource("1_dla5s")]
+
+[node name="Button" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="0" unique_id=927835839]
+visible = false
+
+[node name="Mini_Game" parent="Game/CanvasLayer" parent_id_path=PackedInt32Array(452292267, 671363318) index="1" unique_id=601668347 instance=ExtResource("2_q17rd")]
 
 [editable path="Game"]
