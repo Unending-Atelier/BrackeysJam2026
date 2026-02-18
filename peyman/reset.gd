@@ -5,7 +5,9 @@ var mini_game: Control
 @onready var parent: Node = get_parent()
 var win_times: int
 var lose_times: int
-@onready var label: Label = $Label
+ 
+@onready var result: Label = $VBoxContainer/result
+@onready var message: Label = $VBoxContainer/message
 
 func _ready() -> void:
 	pressed.connect(on_ready_pressed)
@@ -19,10 +21,13 @@ func on_ready_pressed():
 	parent.add_child.call_deferred(mini_game)
 	mini_game.lvl_finish.connect(on_lvl_finish)
  
-func on_lvl_finish(win: bool):
+func on_lvl_finish(win: bool, _message: String):
 	print("sd")
 	if win:
 		win_times += 1
 	else:
 		lose_times += 1
-	label.text = str(win_times) + "_" + str(lose_times) 
+	result.text = str(win_times) + "_" + str(lose_times)
+	message.text = _message
+	await get_tree().create_timer(2.0).timeout
+	message.text = ""

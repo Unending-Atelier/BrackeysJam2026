@@ -3,12 +3,12 @@ extends CanvasLayer
 var mouse_pos: Vector2
 var raycast_result: Dictionary
 
-@export var cam: Camera3D 
-@export var raycast: RayCast3D 
 @export var raycast_length := 5
 @export var hide := false
-@onready var button: Button = $Button
+@export var ray: Button  
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
+@onready var cam: Camera3D = get_tree().get_first_node_in_group("cam") 
+@onready var raycast: RayCast3D = get_tree().get_first_node_in_group("ray")
  
 func update_raycast_target() -> Dictionary:
 	var ray_origin: Vector3 = cam.project_ray_origin(mouse_pos)
@@ -24,8 +24,8 @@ func update_raycast_target() -> Dictionary:
 	return {}
  
 func _ready() -> void:
-	button.pressed.connect(on_button_pressed)
-	button.visible = !hide
+	ray.pressed.connect(on_button_pressed)
+	ray.visible = !hide
 
 func on_button_pressed():
 	if raycast_result.has("collider"): 
@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 	raycast_result = update_raycast_target()
 	#printt("raycast_result: ", raycast_result)
 	if raycast_result.has("collider"): 
-		button.show()
-		button.position = mouse_pos - Vector2(67, 67)
+		ray.show()
+		ray.position = mouse_pos - Vector2(67, 67)
 	else:
-		button.hide()
+		ray.hide()
