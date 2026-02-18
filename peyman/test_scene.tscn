@@ -6,6 +6,9 @@
 
 [node name="Game" parent="." unique_id=452292267 instance=ExtResource("1_dla5s")]
 
+[node name="RayCast" parent="Game" index="4" unique_id=382159073]
+hide = false
+
 [node name="DialogueLayer" parent="Game" index="5" unique_id=270631232]
 visible = false
 

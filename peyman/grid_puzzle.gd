@@ -1,8 +1,7 @@
 extends Control
 
 signal lvl_finish(win: bool)
-
-@export var label: Label
+ 
 @export var areas: Node2D 
 @export var grid_container: GridContainer 
 @export var can_click_timer: Timer 
@@ -42,19 +41,16 @@ func on_area_body_exited(body: Node2D, _area: Area2D):
 		print(_area.num_red) 
 		_area.num_red += 1
 		if _area.num_red == 3:
-			label.text = "you lose"
 			_area.color_rect.show()
 			finished = true
-			lvl_finish.emit(false)
+			lvl_finish.emit(false, "you lose")
  
 	else:
-			label.text = "  "
 			_area.num_green += 1
 			if _area.num_green == 3:
-				label.text = "you win"
 				_area.color_rect.show()
 				finished = true
-				lvl_finish.emit(true)
+				lvl_finish.emit(true,  "you win")
  
 			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout 
 			for area in area_array:
