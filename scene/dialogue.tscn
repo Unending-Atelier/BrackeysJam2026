@@ -21,14 +21,6 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.12941177, 0.12941177, 0.12941177, 0.6627451)
 
-[node name="Name" type="Label" parent="BG" unique_id=1324747475]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 16.0
-offset_right = 66.0
-offset_bottom = 39.0
-text = "Name"
-
 [node name="Text" type="Label" parent="BG" unique_id=309219152]
 layout_mode = 0
 offset_top = 30.0
@@ -37,3 +29,11 @@ offset_bottom = 157.0
 text = "Text"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Name" type="Label" parent="BG" unique_id=1324747475]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 16.0
+offset_right = 66.0
+offset_bottom = 39.0
+text = "Name"
