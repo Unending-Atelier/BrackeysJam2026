@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b2mdy4sj2srcj" path="res://scene/Portal.tscn" id="2_dbls1"]
 [ext_resource type="Script" uid="uid://lqu1u6wnuhhb" path="res://peyman/raycast.gd" id="3_xwcet"]
 [ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="4_p1ry8"]
+[ext_resource type="PackedScene" uid="uid://dykenir4e746q" path="res://peyman/mini_game.tscn" id="5_p1ry8"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_5kiuu"]
 size = Vector2(5, 5)
@@ -46,3 +47,5 @@ anchor_bottom = 0.20987654
 pivot_offset = Vector2(67, 67)
 icon = ExtResource("4_p1ry8")
 metadata/_edit_use_anchors_ = true
+
+[node name="Mini_Game" parent="CanvasLayer" unique_id=601668347 instance=ExtResource("5_p1ry8")]
