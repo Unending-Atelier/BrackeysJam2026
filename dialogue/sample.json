@@ -6,6 +6,11 @@
 	},
 	"A" : {
 		"text": "You too",
-		"name": "NPC B"
+		"name": "NPC B",
+		"next": "B"
+	},
+	"B" : {
+		"text": "Hala bastion",
+		"name": "NPC C"
 	}
 }

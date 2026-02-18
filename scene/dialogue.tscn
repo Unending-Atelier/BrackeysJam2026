@@ -8,32 +8,30 @@ script = ExtResource("1_ilexf")
 jsonsrc = "res://dialogue/sample.json"
 
 [node name="BG" type="ColorRect" parent="." unique_id=592846217]
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -415.0
-offset_top = -172.0
-offset_right = 415.0
-offset_bottom = -11.0
+offset_left = -300.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 220.0
 grow_horizontal = 2
-grow_vertical = 0
-color = Color(0.12941177, 0.12941177, 0.12941177, 0.6627451)
+color = Color(0.12941177, 0.12941177, 0.12941177, 0.5647059)
 
 [node name="Text" type="Label" parent="BG" unique_id=309219152]
 layout_mode = 0
-offset_top = 30.0
-offset_right = 828.0
-offset_bottom = 157.0
-text = "Text"
+offset_top = 46.0
+offset_right = 596.0
+offset_bottom = 194.0
+text = "text"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Name" type="Label" parent="BG" unique_id=1324747475]
 layout_mode = 0
 offset_left = 19.0
 offset_top = 16.0
-offset_right = 66.0
+offset_right = 213.0
 offset_bottom = 39.0
 text = "Name"
