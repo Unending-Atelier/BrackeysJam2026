@@ -1,0 +1,16 @@
+{
+	"start" : {
+		"text": "Hello world",
+		"name": "NPC",
+		"next": "A"
+	},
+	"A" : {
+		"text": "You too",
+		"name": "NPC B",
+		"next": "B"
+	},
+	"B" : {
+		"text": "Hala bastion",
+		"name": "NPC C"
+	}
+}
