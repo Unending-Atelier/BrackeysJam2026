@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://542fum4efkft" path="res://peyman/grid_puzzle.gd" id="1_gnsrf"]
 [ext_resource type="Texture2D" uid="uid://g6o7jfqy7gib" path="res://peyman/new_placeholder_texture_2d.tres" id="2_yh43b"]
 [ext_resource type="Script" uid="uid://bsliknx0wt3uy" path="res://peyman/button_script.gd" id="3_skfew"]
-[ext_resource type="PackedScene" uid="uid://fin114ge735d" path="res://peyman/character_body_2d.tscn" id="4_lwulx"]
 [ext_resource type="Script" uid="uid://dweniqqxaoxwo" path="res://peyman/area_script.gd" id="5_bdnav"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_q17rd"]
-radius = 34.058773
+[sub_resource type="Theme" id="Theme_ki7nu"]
+Button/colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_q17rd"]
 font_size = 32
@@ -15,7 +15,7 @@ font_size = 32
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q17rd"]
 size = Vector2(26, 594)
 
-[node name="Mini_Game" type="Panel" unique_id=601668347]
+[node name="Mini_Game" type="Panel" unique_id=601668347 node_paths=PackedStringArray("label", "areas", "grid_container", "can_click_timer")]
 anchors_preset = -1
 anchor_left = 0.011284721
 anchor_top = 0.027777774
@@ -26,9 +26,15 @@ offset_bottom = 388.8
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
+theme = SubResource("Theme_ki7nu")
+script = ExtResource("1_gnsrf")
+label = NodePath("Label")
+areas = NodePath("areas")
+grid_container = NodePath("GridContainer")
+can_click_timer = NodePath("can_click")
 metadata/_edit_use_anchors_ = true
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=135042221 node_paths=PackedStringArray("label", "areas", "reset")]
+[node name="GridContainer" type="GridContainer" parent="." unique_id=135042221]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,10 +50,6 @@ grow_vertical = 2
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 23
 columns = 7
-script = ExtResource("1_gnsrf")
-label = NodePath("../Label")
-areas = NodePath("../areas")
-reset = NodePath("../reset")
 
 [node name="Button4" type="Button" parent="GridContainer" unique_id=324153463]
 custom_minimum_size = Vector2(70, 70)
@@ -55,9 +57,6 @@ layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D" parent="GridContainer/Button4" unique_id=1236423099 instance=ExtResource("4_lwulx")]
-position = Vector2(32.50003, 35)
 
 [node name="spacer" type="Control" parent="GridContainer" unique_id=2058599738]
 layout_mode = 2
@@ -72,13 +71,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D2" type="CharacterBody2D" parent="GridContainer/Button7" unique_id=1291078864]
-position = Vector2(33, 34)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button7/CharacterBody2D2" unique_id=118615599]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="spacer3" type="Control" parent="GridContainer" unique_id=2133282180]
 layout_mode = 2
 
@@ -92,9 +84,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D" parent="GridContainer/Button10" unique_id=1962472937 instance=ExtResource("4_lwulx")]
-position = Vector2(33.000027, 35)
-
 [node name="spacer5" type="Control" parent="GridContainer" unique_id=565446493]
 layout_mode = 2
 
@@ -104,13 +93,6 @@ layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D4" type="CharacterBody2D" parent="GridContainer/Button12" unique_id=1016684983]
-position = Vector2(33, 33)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button12/CharacterBody2D4" unique_id=754163242]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer6" type="Control" parent="GridContainer" unique_id=1868795006]
 layout_mode = 2
@@ -122,13 +104,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D5" type="CharacterBody2D" parent="GridContainer/Button14" unique_id=1504327252]
-position = Vector2(33, 33)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button14/CharacterBody2D5" unique_id=1213529517]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="spacer7" type="Control" parent="GridContainer" unique_id=699823802]
 layout_mode = 2
 
@@ -138,13 +113,6 @@ layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D6" type="CharacterBody2D" parent="GridContainer/Button16" unique_id=2092501065]
-position = Vector2(35, 33)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button16/CharacterBody2D6" unique_id=433972729]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer8" type="Control" parent="GridContainer" unique_id=1456309319]
 layout_mode = 2
@@ -162,13 +130,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D7" type="CharacterBody2D" parent="GridContainer/Button20" unique_id=1284115610]
-position = Vector2(35, 31)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button20/CharacterBody2D7" unique_id=1236107439]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button21" type="Button" parent="GridContainer" unique_id=1456622910]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
@@ -176,26 +137,12 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D8" type="CharacterBody2D" parent="GridContainer/Button21" unique_id=490621158]
-position = Vector2(33, 31)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button21/CharacterBody2D8" unique_id=1173052098]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button22" type="Button" parent="GridContainer" unique_id=975555702]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D9" type="CharacterBody2D" parent="GridContainer/Button22" unique_id=574918254]
-position = Vector2(33, 31)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button22/CharacterBody2D9" unique_id=271880961]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer12" type="Control" parent="GridContainer" unique_id=1282609252]
 layout_mode = 2
@@ -210,13 +157,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D10" type="CharacterBody2D" parent="GridContainer/Button25" unique_id=1080762336]
-position = Vector2(32, 37)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button25/CharacterBody2D10" unique_id=694998412]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button26" type="Button" parent="GridContainer" unique_id=432211183]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
@@ -224,26 +164,12 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D11" type="CharacterBody2D" parent="GridContainer/Button26" unique_id=1055950044]
-position = Vector2(33, 37)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button26/CharacterBody2D11" unique_id=1218935999]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button27" type="Button" parent="GridContainer" unique_id=517234092]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D12" type="CharacterBody2D" parent="GridContainer/Button27" unique_id=1924995297]
-position = Vector2(35, 37)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button27/CharacterBody2D12" unique_id=1210514280]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer13" type="Control" parent="GridContainer" unique_id=1894938945]
 layout_mode = 2
@@ -255,13 +181,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D13" type="CharacterBody2D" parent="GridContainer/Button29" unique_id=634983681]
-position = Vector2(33, 37)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button29/CharacterBody2D13" unique_id=239801556]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button30" type="Button" parent="GridContainer" unique_id=2507081]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
@@ -269,26 +188,12 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D14" type="CharacterBody2D" parent="GridContainer/Button30" unique_id=1973669621]
-position = Vector2(35, 37)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button30/CharacterBody2D14" unique_id=1867023187]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button31" type="Button" parent="GridContainer" unique_id=215557141]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D15" type="CharacterBody2D" parent="GridContainer/Button31" unique_id=451320031]
-position = Vector2(34, 37)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button31/CharacterBody2D15" unique_id=332501484]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer14" type="Control" parent="GridContainer" unique_id=1792406078]
 layout_mode = 2
@@ -303,13 +208,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D16" type="CharacterBody2D" parent="GridContainer/Button34" unique_id=1954098357]
-position = Vector2(35, 32)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button34/CharacterBody2D16" unique_id=1733717639]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button35" type="Button" parent="GridContainer" unique_id=1501152234]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
@@ -317,26 +215,12 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D17" type="CharacterBody2D" parent="GridContainer/Button35" unique_id=1046655843]
-position = Vector2(35, 32)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button35/CharacterBody2D17" unique_id=1340164468]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="Button36" type="Button" parent="GridContainer" unique_id=1036881828]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D18" type="CharacterBody2D" parent="GridContainer/Button36" unique_id=567186558]
-position = Vector2(33, 32)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button36/CharacterBody2D18" unique_id=1863716514]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer17" type="Control" parent="GridContainer" unique_id=1010154316]
 layout_mode = 2
@@ -354,13 +238,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D19" type="CharacterBody2D" parent="GridContainer/Button40" unique_id=1955716816]
-position = Vector2(33, 35)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button40/CharacterBody2D19" unique_id=1210030801]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="spacer19" type="Control" parent="GridContainer" unique_id=201356113]
 layout_mode = 2
 
@@ -370,13 +247,6 @@ layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D20" type="CharacterBody2D" parent="GridContainer/Button42" unique_id=222293086]
-position = Vector2(33, 35)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button42/CharacterBody2D20" unique_id=1682650203]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer20" type="Control" parent="GridContainer" unique_id=1954532385]
 layout_mode = 2
@@ -388,13 +258,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D21" type="CharacterBody2D" parent="GridContainer/Button44" unique_id=1567156724]
-position = Vector2(35, 35)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button44/CharacterBody2D21" unique_id=351140821]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="spacer22" type="Control" parent="GridContainer" unique_id=1350957639]
 layout_mode = 2
 
@@ -404,13 +267,6 @@ layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D22" type="CharacterBody2D" parent="GridContainer/Button46" unique_id=1231682519]
-position = Vector2(32.50003, 34.500004)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button46/CharacterBody2D22" unique_id=156877817]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="spacer21" type="Control" parent="GridContainer" unique_id=1883301816]
 layout_mode = 2
@@ -425,13 +281,6 @@ icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
 
-[node name="CharacterBody2D23" type="CharacterBody2D" parent="GridContainer/Button49" unique_id=1717993869]
-position = Vector2(35, 35)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button49/CharacterBody2D23" unique_id=1685180832]
-shape = SubResource("CircleShape2D_q17rd")
-
 [node name="spacer24" type="Control" parent="GridContainer" unique_id=151330767]
 layout_mode = 2
 
@@ -444,13 +293,6 @@ layout_mode = 2
 icon = ExtResource("2_yh43b")
 expand_icon = true
 script = ExtResource("3_skfew")
-
-[node name="CharacterBody2D24" type="CharacterBody2D" parent="GridContainer/Button52" unique_id=802547532]
-position = Vector2(34, 35)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GridContainer/Button52/CharacterBody2D24" unique_id=1432016664]
-shape = SubResource("CircleShape2D_q17rd")
 
 [node name="Label" type="Label" parent="." unique_id=972545567]
 layout_mode = 1
@@ -477,8 +319,16 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -304)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D1" unique_id=1554035324]
+z_index = 1
+offset_left = 35.666656
+offset_top = -303.99988
+offset_right = 40.666656
+offset_bottom = -23.155396
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D9" type="Area2D" parent="areas" unique_id=831163622]
-position = Vector2(713.00006, 398)
+position = Vector2(711.6667, 402.5)
 rotation = 2.3561945
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 0
@@ -487,8 +337,16 @@ monitorable = false
 script = ExtResource("5_bdnav")
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D9" unique_id=1587732138]
-position = Vector2(35, -304)
+position = Vector2(28.873615, -239.11986)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D9" unique_id=1673275117]
+z_index = 1
+offset_left = 25.338135
+offset_top = -263.86862
+offset_right = 30.338135
+offset_bottom = 16.97586
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D10" type="Area2D" parent="areas" unique_id=884852250]
 position = Vector2(678.00006, 195.99997)
@@ -500,11 +358,19 @@ monitorable = false
 script = ExtResource("5_bdnav")
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D10" unique_id=709565711]
-position = Vector2(35, -304)
+position = Vector2(23.098768, -236.64497)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D10" unique_id=800957216]
+z_index = 1
+offset_left = 26.634308
+offset_top = -261.3937
+offset_right = 31.634308
+offset_bottom = 19.450775
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D11" type="Area2D" parent="areas" unique_id=1753376523]
-position = Vector2(439, 266)
+position = Vector2(429.1667, 257.5)
 rotation = -0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 0
@@ -513,11 +379,19 @@ monitorable = false
 script = ExtResource("5_bdnav")
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D11" unique_id=576373999]
-position = Vector2(35, -304)
+position = Vector2(52.090206, -239.23784)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D11" unique_id=277535869]
+z_index = 1
+offset_left = 46.786896
+offset_top = -265.75433
+offset_right = 51.786896
+offset_bottom = 15.090149
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D12" type="Area2D" parent="areas" unique_id=1115384418]
-position = Vector2(474, 452)
+position = Vector2(464.1667, 460)
 rotation = -2.3561945
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 0
@@ -526,8 +400,16 @@ monitorable = false
 script = ExtResource("5_bdnav")
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D12" unique_id=1735089292]
-position = Vector2(35, -304)
+position = Vector2(31.348465, -226.50989)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D12" unique_id=1774570853]
+z_index = 1
+offset_left = 26.04512
+offset_top = -263.633
+offset_right = 31.04512
+offset_bottom = 17.211487
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D13" type="Area2D" parent="areas" unique_id=1094036664]
 position = Vector2(881, 452)
@@ -541,6 +423,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -304)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D13" unique_id=970085219]
+z_index = 1
+offset_left = 37.00001
+offset_top = -439.3333
+offset_right = 42.00001
+offset_bottom = -158.4888
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D14" type="Area2D" parent="areas" unique_id=2007864003]
 position = Vector2(881, 266)
 rotation = -1.5707964
@@ -553,6 +443,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -304)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D14" unique_id=1552081383]
+z_index = 1
+offset_left = 38.500015
+offset_top = -441.8333
+offset_right = 43.500015
+offset_bottom = -160.9888
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D2" type="Area2D" parent="areas" unique_id=1532258452]
 position = Vector2(439, 475)
 collision_layer = 0
@@ -563,6 +461,14 @@ script = ExtResource("5_bdnav")
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D2" unique_id=423508536]
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D2" unique_id=1981891449]
+z_index = 1
+offset_left = 35.166645
+offset_top = -280.0
+offset_right = 40.166645
+offset_bottom = 0.84451294
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D3" type="Area2D" parent="areas" unique_id=1997559162]
 position = Vector2(643, 475)
@@ -575,6 +481,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D3" unique_id=2076309313]
+z_index = 1
+offset_left = 33.66658
+offset_top = -280.0
+offset_right = 38.66658
+offset_bottom = 0.84451294
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D4" type="Area2D" parent="areas" unique_id=1316724762]
 position = Vector2(745, 475)
 collision_layer = 0
@@ -585,6 +499,14 @@ script = ExtResource("5_bdnav")
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D4" unique_id=1842939997]
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D4" unique_id=1369554384]
+z_index = 1
+offset_left = 31.666626
+offset_top = -362.5
+offset_right = 39.166626
+offset_bottom = 77.49994
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D5" type="Area2D" parent="areas" unique_id=1666777254]
 position = Vector2(847, 475)
@@ -597,6 +519,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D5" unique_id=1040975950]
+z_index = 1
+offset_left = 32.16658
+offset_top = -430.0
+offset_right = 39.66658
+offset_bottom = 157.49994
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D6" type="Area2D" parent="areas" unique_id=944651272]
 position = Vector2(337, 475)
 collision_layer = 0
@@ -607,6 +537,14 @@ script = ExtResource("5_bdnav")
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D6" unique_id=647605080]
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D6" unique_id=1658785334]
+z_index = 1
+offset_left = 32.166656
+offset_top = -359.99997
+offset_right = 39.666656
+offset_bottom = 79.99997
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D7" type="Area2D" parent="areas" unique_id=545352139]
 position = Vector2(235, 475)
@@ -619,6 +557,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D7" unique_id=819730249]
+z_index = 1
+offset_left = 29.166656
+offset_top = -437.49997
+offset_right = 36.666656
+offset_bottom = 149.99997
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D8" type="Area2D" parent="areas" unique_id=2080098801]
 position = Vector2(541, 821)
 collision_layer = 0
@@ -628,6 +574,14 @@ script = ExtResource("5_bdnav")
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D8" unique_id=1334454312]
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D8" unique_id=415480756]
+z_index = 1
+offset_left = 30.666656
+offset_top = -411.0
+offset_right = 38.166626
+offset_bottom = -210.99997
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D15" type="Area2D" parent="areas" unique_id=1014633705]
 position = Vector2(439, 568)
@@ -640,6 +594,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D15" unique_id=1785631161]
+z_index = 1
+offset_left = 34.49994
+offset_top = -430.16656
+offset_right = 41.99994
+offset_bottom = 157.33337
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D16" type="Area2D" parent="areas" unique_id=1459083664]
 position = Vector2(439, 475)
 rotation = 1.5707964
@@ -650,6 +612,14 @@ script = ExtResource("5_bdnav")
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D16" unique_id=1583342754]
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D16" unique_id=537088394]
+z_index = 1
+offset_left = 32.49997
+offset_top = -360.16663
+offset_right = 39.99997
+offset_bottom = 79.83331
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D17" type="Area2D" parent="areas" unique_id=50140498]
 position = Vector2(439, 103)
@@ -662,6 +632,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D17" unique_id=721866334]
+z_index = 1
+offset_left = 32.00003
+offset_top = -352.66663
+offset_right = 39.50003
+offset_bottom = 87.33331
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D18" type="Area2D" parent="areas" unique_id=350897231]
 position = Vector2(439, 10)
 rotation = 1.5707964
@@ -673,6 +651,14 @@ script = ExtResource("5_bdnav")
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D18" unique_id=1021601464]
+z_index = 1
+offset_left = 30.0
+offset_top = -433.32574
+offset_right = 37.499992
+offset_bottom = 159.83331
+color = Color(0, 0, 0, 1)
+
 [node name="Area2D19" type="Area2D" parent="areas" unique_id=1694912025]
 position = Vector2(39, 289)
 rotation = 1.5707964
@@ -681,8 +667,16 @@ monitorable = false
 script = ExtResource("5_bdnav")
 
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D19" unique_id=1595009235]
-position = Vector2(35, -149)
+position = Vector2(36.000023, -175.16666)
 shape = SubResource("RectangleShape2D_q17rd")
+
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D19" unique_id=858378133]
+z_index = 1
+offset_left = 32.431396
+offset_top = -445.1667
+offset_right = 38.5
+offset_bottom = -232.7583
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D20" type="Area2D" parent="areas" unique_id=553678866]
 position = Vector2(780, 289)
@@ -691,25 +685,18 @@ collision_layer = 0
 monitorable = false
 script = ExtResource("5_bdnav")
 
+[node name="ColorRect" type="ColorRect" parent="areas/Area2D20" unique_id=492704713]
+z_index = 1
+offset_left = 33.50001
+offset_top = -106.666595
+offset_right = 39.568615
+offset_bottom = 105.74179
+color = Color(0, 0, 0, 1)
+
 [node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D20" unique_id=926982790]
 position = Vector2(35, -149)
 shape = SubResource("RectangleShape2D_q17rd")
 
-[node name="Area2D21" type="Area2D" parent="areas" unique_id=1880366936]
-position = Vector2(780, 289)
-rotation = 1.5707964
-collision_layer = 0
-monitorable = false
-script = ExtResource("5_bdnav")
-
-[node name="CollisionShape2D1" type="CollisionShape2D" parent="areas/Area2D21" unique_id=1309790269]
-position = Vector2(35, -149)
-shape = SubResource("RectangleShape2D_q17rd")
-
-[node name="reset" type="Button" parent="." unique_id=804999152]
-layout_mode = 0
-offset_left = 720.0
-offset_top = 10.000004
-offset_right = 890.0
-offset_bottom = 112.5
-text = "reset"
+[node name="can_click" type="Timer" parent="." unique_id=79499542]
+wait_time = 0.3
+one_shot = true
