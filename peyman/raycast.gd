@@ -73,7 +73,7 @@ func _input(event: InputEvent) -> void:
 				player.moving = true
  
 				if collider.is_in_group("right"):
-					player.rig.rotation.y = -180
+					player.rig.rotation.y = -330
 					direction = -1
 				elif collider.is_in_group("left"):
 					player.rig.rotation.y = 0
