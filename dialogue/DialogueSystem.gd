@@ -4,6 +4,7 @@ extends CanvasLayer
 @export_file("*.json") var jsonsrc
 @onready var char_text = $BG/Text
 @onready var char_nane = $BG/Name
+@onready var effect = $DialogueEffect
 
 var scene_script : Dictionary
 var current_block : Dictionary
