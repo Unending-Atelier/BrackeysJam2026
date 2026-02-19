@@ -13,7 +13,7 @@ var target_velocity = Vector3.ZERO
 @export var rig: Node3D 
 var moving := false 
  
-func vicinity():
+func cant_move():
 	playback.travel("idle")
 	moving = false 
 
