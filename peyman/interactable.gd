@@ -6,7 +6,10 @@ enum types {npc, item}
 @export var item_type: int
 @export var item_label: Label3D 
 @export var click_effect: CPUParticles2D 
+
 @onready var cam: Camera3D = get_tree().get_first_node_in_group("cam") 
+@onready var canv: CanvasLayer = get_tree().get_first_node_in_group("canvus") 
+@onready var delay: Timer = $delay
 
 func _ready() -> void:
 	body_entered.connect(on_body_entered)
@@ -21,17 +24,24 @@ func on_body_entered(body: Node3D):
 		body.cant_move()
 		if interactable_type == types.item:
 			Global.mini_game_open.emit(item_type)
+		else:
+			body.current_npc = self
+			canv.show_inv(true)
  
 func on_body_exited(body: Node3D):
 	if body.is_in_group("player"):
 		if interactable_type == types.item:
 			Global.mini_game_close.emit()
+		else:
+			body.current_npc = null
+			canv.show_inv(false)
 
 func on_item_queue(type: int):
 	if interactable_type == types.item and type == item_type:
 		if click_effect: 
 			click_effect.position = cam.unproject_position(global_transform.origin)
 			click_effect.restart()
-			await get_tree().create_timer(1.0).timeout
+		delay.start()
+		await delay.timeout
 		queue_free()
  

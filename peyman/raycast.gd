@@ -8,7 +8,7 @@ var direction: float
 
 @export var raycast_length := 100
 @export var hide := false
-@export var ray: Button  
+ 
 @export var inventory: HBoxContainer 
 var inv_items: Array[Button]
 @onready var hide_inv: Timer = $hide_inv
@@ -17,25 +17,54 @@ var inv_items: Array[Button]
 @onready var raycast: RayCast3D = get_tree().get_first_node_in_group("ray")
 @export var reset: Button 
  
+@export var can_click := true:
+	set(value):
+		can_click = value
+		if not can_click:
+			can_click_timer.start()
+  
+@onready var can_click_timer: Timer = $inventory/can_click
+const ITEM_OPTIONS = preload("uid://doydrewf4v2n")
+ 
 func _ready() -> void:
-	ray.pressed.connect(on_button_pressed)
-	hide_inv.timeout.connect(func(): inventory.hide())
-	ray.visible = !hide
+	hide_inv.timeout.connect(show_inv.bind(false))
+	can_click_timer.timeout.connect(func(): can_click = true)
+ 
+	inventory.hide()
  
 	for i in inventory.get_children():
 		if i is Button:
 			i.expand_icon = true
+			if i.icon == null:
+				i.disabled = true
+ 
+			i.pressed.connect(on_button_pressed.bind(i))
 			inv_items.append(i)
+ 
+func show_inv(show: bool):
+	if show:
+		inventory.show()
+ 
+	else:
+		inventory.hide()
+  
+func on_button_pressed(but: Button):
+	var option = ITEM_OPTIONS.instantiate()
+	but.add_child(option)
+	option.position = but.position + Vector2(-10, 80)
+	can_click = false
  
 func on_add_item(item: int):
 	match item: 
 		0:
-			inventory.show()
+			show_inv(true)
 			inv_items[item].icon = ICON
 			hide_inv.start()
 
-func on_button_pressed():
-	if raycast_result.has("collider"): 
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("click") and raycast_result.has("collider"): 
+		await get_tree().create_timer(0.1).timeout
+		if not can_click: return 
 		var collider = raycast_result["collider"]
 		if collider:
 			#printt("this collision is: ", collider)
@@ -49,18 +78,12 @@ func on_button_pressed():
 				elif collider.is_in_group("left"):
 					player.rig.rotation.y = 0
 					direction = +1 
-  
+ 
 func _process(delta: float) -> void:
 	if hide: return 
- 
+	print(can_click) 
 	mouse_pos = get_viewport().get_mouse_position()
 	raycast_result = update_raycast_target()
-	#printt("raycast_result: ", raycast_result)
-	if raycast_result.has("collider"): 
-		ray.show()
-		ray.position = mouse_pos - Vector2(67, 67)
-	else:
-		ray.hide()
  
 	if player.moving: 
 		if direction != 0:
