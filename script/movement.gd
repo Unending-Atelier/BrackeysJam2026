@@ -4,7 +4,7 @@ class_name Player
 @export var jump_height := 2.0
 @export var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var target_velocity = Vector3.ZERO
-
+var current_npc: Node3D = null
 @onready var right: Area3D = $right
 @onready var left: Area3D = $left
  
