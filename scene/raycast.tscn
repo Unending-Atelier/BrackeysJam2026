@@ -20,14 +20,19 @@ metadata/_edit_use_anchors_ = true
 
 [node name="reset" type="Button" parent="." unique_id=449330493]
 visible = false
-anchors_preset = -1
-anchor_left = 0.022569444
-anchor_top = 0.4367284
-anchor_right = 0.1310764
-anchor_bottom = 0.5339506
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -165.5
+offset_right = 24.0
+offset_bottom = -134.5
+grow_horizontal = 2
+grow_vertical = 2
 text = "reset"
 script = ExtResource("3_dl5tk")
-metadata/_edit_use_anchors_ = true
 
 [node name="hide_inv" type="Timer" parent="." unique_id=1639580484]
 one_shot = true

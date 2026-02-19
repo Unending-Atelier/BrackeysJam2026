@@ -6,7 +6,7 @@ var target : Node3D = null
 const ICON = preload("uid://duni1mvsvffsl")
 var direction: float
 
-@export var raycast_length := 5
+@export var raycast_length := 100
 @export var hide := false
 @export var ray: Button  
 @export var inventory: HBoxContainer 
@@ -41,14 +41,13 @@ func on_button_pressed():
 			#printt("this collision is: ", collider)
 			if collider is Area3D:
 				player.playback.travel("walk")
-				player.rig.look_at(raycast_result["col_point"], Vector3.UP, true)
-				player.rig.rotation.x = 0
-				player.rig.rotation.z = 0
 				player.moving = true
  
 				if collider.is_in_group("right"):
+					player.rig.rotation.y = -180
 					direction = -1
 				elif collider.is_in_group("left"):
+					player.rig.rotation.y = 0
 					direction = +1 
   
 func _process(delta: float) -> void:

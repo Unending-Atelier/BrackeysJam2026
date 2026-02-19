@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="BrackeysJam2026"
-run/main_scene="uid://d12r6g3bhvapi"
+run/main_scene="uid://d4hj7qswbjxw6"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
