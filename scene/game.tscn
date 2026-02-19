@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c7rxdhs2t1aqv" path="res://vfx/click_effect.tscn" id="5_xlg7c"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_5kiuu"]
-size = Vector2(5, 5)
+size = Vector2(20, 20)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_dbls1"]
 
@@ -26,12 +26,6 @@ shape = SubResource("WorldBoundaryShape3D_dbls1")
 
 [node name="Player" parent="." unique_id=526541635 instance=ExtResource("1_5kiuu")]
 transform = Transform3D(-4.3711392e-08, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, -4.3711392e-08, 0, 0, 0)
-
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=40417009 groups=["cam"]]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 1.531, 0)
-
-[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=2132445692 groups=["ray"]]
-collide_with_areas = true
 
 [node name="Portal" parent="." unique_id=1243503587 instance=ExtResource("2_dbls1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9857522, 0, 0.5530889)

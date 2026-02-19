@@ -12,7 +12,7 @@
 visible = false
 
 [node name="npc" parent="." unique_id=242130539 instance=ExtResource("2_78lp7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+transform = Transform3D(0.86555374, 0, 0.500816, 0, 1, 0, -0.500816, 0, 0.86555374, -2, 0, 0)
 
 [node name="placeholder_character" parent="npc" unique_id=386270881 instance=ExtResource("3_xj2ql")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
