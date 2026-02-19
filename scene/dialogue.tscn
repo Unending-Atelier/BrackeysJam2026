@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7jfxefpq4yw3"]
 
 [ext_resource type="Script" uid="uid://od57l8kooeod" path="res://dialogue/DialogueSystem.gd" id="1_ilexf"]
+[ext_resource type="PackedScene" uid="uid://cerj3r6hdm2us" path="res://vfx/dialogue_effect.tscn" id="2_gxfc3"]
 
 [node name="DialogueLayer" type="CanvasLayer" unique_id=270631232]
 process_mode = 3
@@ -35,3 +36,5 @@ offset_top = 16.0
 offset_right = 213.0
 offset_bottom = 39.0
 text = "Name"
+
+[node name="DialogueEffect" parent="." unique_id=587917184 instance=ExtResource("2_gxfc3")]
