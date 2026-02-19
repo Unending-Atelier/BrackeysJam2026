@@ -1,5 +1,5 @@
 extends CharacterBody3D
-
+class_name Player
 @export var speed = 10
 @export var jump_height := 2.0
 @export var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
