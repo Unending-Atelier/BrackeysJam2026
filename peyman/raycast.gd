@@ -3,7 +3,7 @@ extends CanvasLayer
 var mouse_pos: Vector2
 var raycast_result: Dictionary
 var target : Node3D = null 
-
+ 
 @export var raycast_length := 5
 @export var hide := false
 @export var ray: Button  
@@ -23,7 +23,7 @@ func update_raycast_target() -> Dictionary:
 	if raycast.is_colliding():
 		return {
 			"collider": raycast.get_collider(),
-			"collision_point": raycast.get_collision_point()
+			"col_point": raycast.get_collision_point()
 		}
 	return {}
  
@@ -35,14 +35,17 @@ func on_button_pressed():
 	if raycast_result.has("collider"): 
 		var collider = raycast_result["collider"]
 		if collider:
-			printt("this collision is: ", collider)
-			if collider is CharacterBody3D:
+			#printt("this collision is: ", collider)
+			if collider is Area3D:
 				player.playback.travel("walk")
-				player.rig.look_at(collider.global_position, Vector3.UP, true)
+				player.rig.look_at(raycast_result["col_point"], Vector3.UP, true)
+				player.rig.rotation.x = 0
+				player.rig.rotation.z = 0
 				player.moving = true
-				if player.right_bodies.has(collider):
+ 
+				if collider.is_in_group("right"):
 					direction = -1
-				else:
+				elif collider.is_in_group("left"):
 					direction = +1 
   
 func _process(delta: float) -> void:
