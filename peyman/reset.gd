@@ -5,14 +5,25 @@ var mini_game: Control
 @onready var parent: Node = get_parent()
 var win_times: int
 var lose_times: int
+var _item : int 
  
-@onready var result: Label = $VBoxContainer/result
-@onready var message: Label = $VBoxContainer/message
-
 func _ready() -> void:
 	pressed.connect(on_ready_pressed)
+	Global.mini_game_open.connect(on_mini_game_open)
+	Global.mini_game_close.connect(close)
+ 
+func on_mini_game_open(item: int):
+	_item = item
+	show() 
+	win_times = 0
+	lose_times = 0
 	on_ready_pressed()
  
+func close(time: float = 0.1):
+	hide()
+	await get_tree().create_timer(time).timeout
+	if mini_game: mini_game.hide()
+
 func on_ready_pressed():
 	if mini_game:
 		mini_game.finished = true
@@ -22,12 +33,8 @@ func on_ready_pressed():
 	mini_game.lvl_finish.connect(on_lvl_finish)
  
 func on_lvl_finish(win: bool, _message: String):
-	print("sd")
 	if win:
-		win_times += 1
-	else:
-		lose_times += 1
-	result.text = str(win_times) + "_" + str(lose_times)
-	message.text = _message
-	await get_tree().create_timer(2.0).timeout
-	message.text = ""
+		Global.item_queue.emit(_item)
+		parent.on_add_item(_item)
+		close(4.0)
+ 

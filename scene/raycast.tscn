@@ -4,9 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="2_dl5tk"]
 [ext_resource type="Script" uid="uid://llef2k6u2qpu" path="res://peyman/reset.gd" id="3_dl5tk"]
 
-[node name="RayCast" type="CanvasLayer" unique_id=382159073 node_paths=PackedStringArray("ray")]
+[node name="RayCast" type="CanvasLayer" unique_id=382159073 node_paths=PackedStringArray("ray", "inventory", "reset")]
 script = ExtResource("1_yluaj")
 ray = NodePath("ray")
+inventory = NodePath("inventory")
+reset = NodePath("reset")
 
 [node name="ray" type="Button" parent="." unique_id=227902781]
 anchors_preset = -1
@@ -17,6 +19,7 @@ icon = ExtResource("2_dl5tk")
 metadata/_edit_use_anchors_ = true
 
 [node name="reset" type="Button" parent="." unique_id=449330493]
+visible = false
 anchors_preset = -1
 anchor_left = 0.022569444
 anchor_top = 0.4367284
@@ -26,19 +29,30 @@ text = "reset"
 script = ExtResource("3_dl5tk")
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="reset" unique_id=29078852]
-layout_mode = 0
-offset_top = 58.0
-offset_right = 103.0
-offset_bottom = 98.0
+[node name="hide_inv" type="Timer" parent="." unique_id=1639580484]
+one_shot = true
 
-[node name="result" type="Label" parent="reset/VBoxContainer" unique_id=1975983291]
-layout_mode = 2
+[node name="inventory" type="HBoxContainer" parent="." unique_id=572386438]
+visible = false
+anchors_preset = -1
+anchor_left = 0.37413195
+anchor_top = 0.5154321
+anchor_right = 0.6527778
+anchor_bottom = 0.6589506
 metadata/_edit_use_anchors_ = true
 
-[node name="message" type="Label" parent="reset/VBoxContainer" unique_id=1576202998]
+[node name="Button1" type="Button" parent="inventory" unique_id=1337757700]
 layout_mode = 2
-metadata/_edit_use_anchors_ = true
+size_flags_horizontal = 3
 
-[node name="move_to_timer" type="Timer" parent="." unique_id=1639580484]
-wait_time = 0.1
+[node name="Button2" type="Button" parent="inventory" unique_id=1104010949]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button3" type="Button" parent="inventory" unique_id=1928125755]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button4" type="Button" parent="inventory" unique_id=1574620493]
+layout_mode = 2
+size_flags_horizontal = 3
