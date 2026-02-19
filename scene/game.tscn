@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b2mdy4sj2srcj" path="res://scene/Portal.tscn" id="2_dbls1"]
 [ext_resource type="PackedScene" uid="uid://c4o214bo6lqmw" path="res://scene/raycast.tscn" id="3_xwcet"]
 [ext_resource type="PackedScene" uid="uid://c7jfxefpq4yw3" path="res://scene/dialogue.tscn" id="5_p1ry8"]
+[ext_resource type="PackedScene" uid="uid://c7rxdhs2t1aqv" path="res://vfx/click_effect.tscn" id="5_xlg7c"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_5kiuu"]
 size = Vector2(5, 5)
@@ -37,3 +38,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9
 [node name="RayCast" parent="." unique_id=382159073 instance=ExtResource("3_xwcet")]
 
 [node name="DialogueLayer" parent="." unique_id=270631232 instance=ExtResource("5_p1ry8")]
+
+[node name="ClickEffect" parent="." unique_id=662270630 instance=ExtResource("5_xlg7c")]
+position = Vector2(0, 2.1065502)

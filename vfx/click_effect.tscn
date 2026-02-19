@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c7rxdhs2t1aqv"]
+
+[ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="1_q02eg"]
+[ext_resource type="Script" uid="uid://b7khjqrin7wo" path="res://vfx/click_effect.gd" id="2_144pw"]
+
+[node name="ClickEffect" type="CPUParticles2D" unique_id=1693291562]
+emitting = false
+texture = ExtResource("1_q02eg")
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+direction = Vector2(0, -1)
+initial_velocity_min = 200.0
+initial_velocity_max = 500.0
+script = ExtResource("2_144pw")
