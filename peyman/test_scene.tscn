@@ -11,13 +11,13 @@
 [node name="DialogueLayer" parent="Game" index="5" unique_id=270631232]
 visible = false
 
-[node name="interactable" parent="." unique_id=242130539 instance=ExtResource("2_78lp7")]
+[node name="npc" parent="." unique_id=242130539 instance=ExtResource("2_78lp7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
-[node name="placeholder_character" parent="interactable" unique_id=386270881 instance=ExtResource("3_xj2ql")]
+[node name="placeholder_character" parent="npc" unique_id=386270881 instance=ExtResource("3_xj2ql")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="Skeleton3D" parent="interactable/placeholder_character/Armature_006" parent_id_path=PackedInt32Array(386270881, 1840722254) index="0" unique_id=228870604]
+[node name="Skeleton3D" parent="npc/placeholder_character/Armature_006" parent_id_path=PackedInt32Array(386270881, 1840722254) index="0" unique_id=228870604]
 bones/0/position = Vector3(0.26200652, -0.12632662, -98.99588)
 bones/0/rotation = Quaternion(-0.727834, -0.053456154, 0.012336816, 0.6835554)
 bones/1/rotation = Quaternion(-0.031666048, 0.011356941, 0.02267885, 0.9991766)
@@ -116,8 +116,16 @@ bones/61/rotation = Quaternion(-0.07393876, 0.08413936, -0.024543514, 0.99340385
 bones/62/rotation = Quaternion(0.56536734, 0.011347862, -0.0084567955, 0.8247179)
 bones/63/rotation = Quaternion(0.28892702, 0.031891365, 0.014082527, 0.95671624)
 
-[node name="AnimationPlayer" parent="interactable/placeholder_character" index="1" unique_id=189657303]
+[node name="AnimationPlayer" parent="npc/placeholder_character" index="1" unique_id=189657303]
 autoplay = &"idle"
 
+[node name="pick_up" parent="." unique_id=1095501018 instance=ExtResource("2_78lp7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9467883, 0, 0)
+interactable_type = 1
+
+[node name="CSGBox3D" type="CSGBox3D" parent="pick_up" unique_id=121819028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.088134766, 0.12463379, 0)
+size = Vector3(0.4506836, 0.23461914, 0.6469116)
+
 [editable path="Game"]
-[editable path="interactable/placeholder_character"]
+[editable path="npc/placeholder_character"]

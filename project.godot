@@ -15,6 +15,10 @@ run/main_scene="uid://d12r6g3bhvapi"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://dvc6xdwsy8c1s"
+
 [input]
 
 move_right={
