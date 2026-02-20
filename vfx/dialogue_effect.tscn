@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cerj3r6hdm2us"]
 
 [ext_resource type="Script" uid="uid://5rqa5c3tnra5" path="res://vfx/dialogue_effect.gd" id="1_8lpnp"]
-[ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="1_l56vh"]
+[ext_resource type="Texture2D" uid="uid://dies0n7uovxfd" path="res://asset/dialogue_pop_up.png" id="1_l56vh"]
 
 [sub_resource type="Curve" id="Curve_prjlk"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
