@@ -36,8 +36,10 @@ func on_body_entered(body: Node3D):
 		match interactable_type:
 			Global.types.item: 
 				#Global.mini_game_open.emit(item_type)
-				await get_tree().create_timer(1.0).timeout
+				canv.click_timer = 1.5
+				canv.can_click = false
 				player.playback.travel("attack")
+				await get_tree().create_timer(1.0).timeout
 				get_parent().queue_free()
  
 			Global.types.door:

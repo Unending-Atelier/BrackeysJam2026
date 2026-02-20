@@ -19,9 +19,6 @@ func change_lvl(type: int):
 	match type: 
 		1: 
 			canv.pop_item(0)
-			canv.pop_item(1)
-			canv.pop_item(2)
-			canv.pop_item(3)
 			cur_phase = PHASE_1.instantiate()
 
 		2: cur_phase = PHASE_2.instantiate()
