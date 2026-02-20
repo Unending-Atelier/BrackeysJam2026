@@ -34,7 +34,6 @@ func on_can_click_timeout():
  
 func _ready() -> void:
 	hide_inv.timeout.connect(show_inv.bind(false))
-
 	can_click_timer.timeout.connect(on_can_click_timeout)
  
 	inventory.hide()
@@ -58,7 +57,7 @@ func show_inv(show: bool):
 func on_button_pressed(but: Button):
 	var option = ITEM_OPTIONS.instantiate()
 	but.add_child(option)
-	option.position = but.position + Vector2(-10, 80)
+	#option.position = but.position 
 	can_click = false
  
 func on_add_item(item: int):

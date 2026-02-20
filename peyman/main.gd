@@ -19,6 +19,9 @@ func change_lvl(type: int):
 	match type: 
 		1: 
 			canv.pop_item(0)
+			canv.pop_item(1)
+			canv.pop_item(2)
+			canv.pop_item(3)
 			cur_phase = PHASE_1.instantiate()
 
 		2: cur_phase = PHASE_2.instantiate()
@@ -29,9 +32,8 @@ func change_lvl(type: int):
 			canv.pop_item(3)
 		4:
 			pass
-
-	if cur_phase:
-		player.global_position = Vector3.ZERO
-		canv.fade(false)
-		add_child(cur_phase)
-		current_phase = cur_phase
+ 
+	canv.fade(false)
+	add_child(cur_phase)
+	current_phase = cur_phase
+	player.global_position = Vector3.ZERO
