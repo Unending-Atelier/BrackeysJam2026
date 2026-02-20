@@ -9,32 +9,33 @@ class_name Player
 var target_velocity = Vector3.ZERO
 var current_npc: Node3D = null
 var moving := false 
+var fall := false
 
 @onready var right: Area3D = $right
 @onready var left: Area3D = $left
 @onready var animation_tree: AnimationTree = $AnimationTree 
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
+@onready var arm: SpringArm3D = $SpringArm3D
  
 func cant_move():
 	playback.travel("idle")
 	moving = false 
  
 #func _physics_process(delta: float) -> void:
-	#var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	#var direction = (transform.basis * Vector3(0, raw_input.y, -raw_input.x)).normalized()
-#
-	#if direction != Vector3.ZERO:
-		#velocity.x = direction.x * speed
-		#velocity.z = direction.z * speed
-	#else:
-		#velocity.x = move_toward(velocity.x, 0, speed)
-		#velocity.z = move_toward(velocity.z, 0, speed)
-#
-	##if is_on_floor():
-		##velocity.y = 0
-		##if Input.is_action_just_pressed("jump"):
-			##velocity.y = sqrt(2 * gravity * jump_height)
+	##var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	##var direction = (transform.basis * Vector3(0, raw_input.y, -raw_input.x)).normalized()
+##
+	##if direction != Vector3.ZERO:
+		##velocity.x = direction.x * speed
+		##velocity.z = direction.z * speed
 	##else:
-		##velocity.y -= 2 *gravity * delta
-#
-	#move_and_slide()
+		##velocity.x = move_toward(velocity.x, 0, speed)
+		##velocity.z = move_toward(velocity.z, 0, speed)
+##
+	###if is_on_floor():
+		###velocity.y = 0
+		###if Input.is_action_just_pressed("jump"):
+			###velocity.y = sqrt(2 * gravity * jump_height)
+	#if fall:
+		#position.y -= gravity * delta
+	##move_and_slide()

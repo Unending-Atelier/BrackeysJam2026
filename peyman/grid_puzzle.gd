@@ -38,7 +38,7 @@ func on_area_body_exited(body: Node2D, _area: Area2D):
   
 	area_array.append(_area)
 	if _red:
-		print(_area.num_red) 
+ 
 		_area.num_red += 1
 		if _area.num_red == 3:
 			_area.color_rect.show()
