@@ -8,8 +8,12 @@ var direction: float
 
 @export var raycast_length := 100
 @export var hide := false
- 
 @export var inventory: HBoxContainer 
+ 
+var click_timer := 0.15
+@onready var can_click_timer: Timer = $inventory/can_click
+const ITEM_OPTIONS = preload("uid://doydrewf4v2n")
+  
 var inv_items: Array[Button]
 @onready var hide_inv: Timer = $hide_inv
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
@@ -23,11 +27,7 @@ var inv_items: Array[Button]
 		can_click = value
 		if not can_click:
 			can_click_timer.start(click_timer)
- 
-var click_timer := 0.15
-@onready var can_click_timer: Timer = $inventory/can_click
-const ITEM_OPTIONS = preload("uid://doydrewf4v2n")
- 
+
 func _ready() -> void:
 	hide_inv.timeout.connect(show_inv.bind(false))
 	can_click_timer.timeout.connect(func(): can_click = true)
@@ -109,5 +109,8 @@ func update_raycast_target() -> Dictionary:
 		}
 	return {}
  
-func fade():
-	fade_player.play("fade")
+func fade(fade: bool = true):
+	if fade:
+		fade_player.play("fade")
+	else:
+		fade_player.play("fade_out")

@@ -14,7 +14,7 @@ item_label = NodePath("item_label")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=868123927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99823403, 0)
 shape = SubResource("CapsuleShape3D_d2yjr")
-debug_color = Color(0.90464115, 0.21376505, 0.55424064, 0.41960785)
+debug_color = Color(0.90588236, 0.21568628, 0.5529412, 1)
 
 [node name="item_label" type="Label3D" parent="." unique_id=776584344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.146223, 0)
