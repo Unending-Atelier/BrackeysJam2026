@@ -10,6 +10,7 @@ class_name interactable
 @onready var cam: Camera3D = get_tree().get_first_node_in_group("cam") 
 @onready var canv: CanvasLayer = get_tree().get_first_node_in_group("canvus") 
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
+@onready var main: Node3D = get_tree().get_first_node_in_group("main") 
 @onready var delay: Timer = $delay
 @export var active := true
 
@@ -71,7 +72,8 @@ func on_body_entered(body: Node3D):
 					await get_tree().create_timer(1.0).timeout
 					canv.fade()
 					await get_tree().create_timer(1.0).timeout
-					Global.delete_phase.emit(1)
+					main.change_lvl(2)
+ 
 				else:
 					sf_running = run_character
 					item_label.text = "wait for bus to arrive ..."
@@ -89,7 +91,7 @@ func on_body_entered(body: Node3D):
  
 func _process(delta: float) -> void:
 	if sf_running: 
-		sf_running.position.z += 0.08 
+		sf_running.position.x -= 0.08 
 	if player_fall:
 		player.position.y -= gravity * delta
 		if shadow_fall:
