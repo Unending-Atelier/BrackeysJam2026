@@ -16,13 +16,15 @@ var inv_items: Array[Button]
 @onready var cam: Camera3D = get_tree().get_first_node_in_group("cam") 
 @onready var raycast: RayCast3D = get_tree().get_first_node_in_group("ray")
 @export var reset: Button 
+@export var fade_player: AnimationPlayer 
  
 @export var can_click := true:
 	set(value):
 		can_click = value
 		if not can_click:
-			can_click_timer.start()
-  
+			can_click_timer.start(click_timer)
+ 
+var click_timer := 0.15
 @onready var can_click_timer: Timer = $inventory/can_click
 const ITEM_OPTIONS = preload("uid://doydrewf4v2n")
  
@@ -62,9 +64,10 @@ func on_add_item(item: int):
 			hide_inv.start()
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("click") and raycast_result.has("collider"): 
+	if Input.is_action_just_pressed("click"): 
 		await get_tree().create_timer(0.1).timeout
 		if not can_click: return 
+		if not raycast_result.has("collider"): return 
 		var collider = raycast_result["collider"]
 		if collider:
 			#printt("this collision is: ", collider)
@@ -106,3 +109,5 @@ func update_raycast_target() -> Dictionary:
 		}
 	return {}
  
+func fade():
+	fade_player.play("fade")
