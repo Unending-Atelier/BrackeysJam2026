@@ -28,9 +28,13 @@ var inv_items: Array[Button]
 		if not can_click:
 			can_click_timer.start(click_timer)
 
+func on_can_click_timeout():
+	can_click = true
+	click_timer = 0.15
+ 
 func _ready() -> void:
 	hide_inv.timeout.connect(show_inv.bind(false))
-	can_click_timer.timeout.connect(func(): can_click = true)
+	can_click_timer.timeout.connect(on_can_click_timeout)
  
 	inventory.hide()
  
@@ -84,7 +88,7 @@ func _input(event: InputEvent) -> void:
  
 func _process(delta: float) -> void:
 	if hide: return 
-	print(can_click) 
+ 
 	mouse_pos = get_viewport().get_mouse_position()
 	raycast_result = update_raycast_target()
  
