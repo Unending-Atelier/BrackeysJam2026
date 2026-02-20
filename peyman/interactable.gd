@@ -32,7 +32,7 @@ func on_body_entered(body: Node3D):
 				#Global.mini_game_open.emit(item_type)
 				await get_tree().create_timer(1.0).timeout
 				player.playback.travel("attack")
-				queue_free()
+				get_parent().queue_free()
 			Global.types.door:
 				body.current_npc = self
 				canv.show_inv(true)
@@ -50,6 +50,8 @@ func on_body_entered(body: Node3D):
 					item_label.text = "end of phase 1"
 					await get_tree().create_timer(1.0).timeout
 					canv.fade()
+					await get_tree().create_timer(1.0).timeout
+					Global.delete_phase.emit(1)
 				else:
 					set_process(true)
 					item_label.text = "wait for bus to arrive ..."
