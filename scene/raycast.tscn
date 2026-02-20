@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c4o214bo6lqmw"]
 
 [ext_resource type="Script" uid="uid://lqu1u6wnuhhb" path="res://peyman/raycast.gd" id="1_yluaj"]
-[ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="2_dl5tk"]
 [ext_resource type="Script" uid="uid://llef2k6u2qpu" path="res://peyman/reset.gd" id="3_dl5tk"]
 
 [sub_resource type="Animation" id="Animation_dl5tk"]
@@ -59,24 +58,31 @@ _data = {
 [node name="Canvus" type="CanvasLayer" unique_id=382159073 node_paths=PackedStringArray("inventory", "reset", "fade_player") groups=["canvus"]]
 script = ExtResource("1_yluaj")
 inventory = NodePath("inventory")
-reset = NodePath("reset")
+reset = NodePath("HBoxContainer/reset")
 fade_player = NodePath("fade/FadePlayer")
 
-[node name="reset" type="Button" parent="." unique_id=449330493]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -24.0
-offset_top = -165.5
-offset_right = 24.0
-offset_bottom = -134.5
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1703553742]
+anchors_preset = -1
+anchor_left = 0.4565972
+anchor_top = 0.24228396
+anchor_right = 0.5434028
+anchor_bottom = 0.30401236
+offset_bottom = -1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="reset" type="Button" parent="HBoxContainer" unique_id=449330493 node_paths=PackedStringArray("close_button")]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "reset"
 script = ExtResource("3_dl5tk")
+close_button = NodePath("../close")
+
+[node name="close" type="Button" parent="HBoxContainer" unique_id=615487753]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "close"
 
 [node name="hide_inv" type="Timer" parent="." unique_id=1639580484]
 one_shot = true
@@ -92,7 +98,6 @@ metadata/_edit_use_anchors_ = true
 [node name="Button1" type="Button" parent="inventory" unique_id=1337757700]
 layout_mode = 2
 size_flags_horizontal = 3
-icon = ExtResource("2_dl5tk")
 
 [node name="Button2" type="Button" parent="inventory" unique_id=1104010949]
 layout_mode = 2

@@ -34,6 +34,7 @@ func on_can_click_timeout():
  
 func _ready() -> void:
 	hide_inv.timeout.connect(show_inv.bind(false))
+
 	can_click_timer.timeout.connect(on_can_click_timeout)
  
 	inventory.hide()
@@ -118,3 +119,9 @@ func fade(fade: bool = true):
 		fade_player.play("fade")
 	else:
 		fade_player.play("fade_out")
+
+func pop_item(type: int):
+	var button: Button = inventory.get_child(type)
+	if button:
+		button.icon = ICON
+		button.disabled = false
