@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o5nsrrtlmt2l"]
 
-[ext_resource type="Texture2D" uid="uid://duni1mvsvffsl" path="res://icon.svg" id="1_qu3i2"]
+[ext_resource type="Texture2D" uid="uid://1n53dpajqerj" path="res://asset/cloud.png" id="1_efps8"]
 [ext_resource type="Script" uid="uid://dcl2tkcr66jtv" path="res://vfx/npc_talking_effect.gd" id="2_efps8"]
 
 [sub_resource type="Curve" id="Curve_3ggy3"]
@@ -9,7 +9,7 @@ point_count = 3
 
 [node name="NpcTalkingEffect" type="CPUParticles2D" unique_id=1892346275]
 amount = 4
-texture = ExtResource("1_qu3i2")
+texture = ExtResource("1_efps8")
 emission_shape = 1
 emission_sphere_radius = 50.0
 direction = Vector2(0, -1)
