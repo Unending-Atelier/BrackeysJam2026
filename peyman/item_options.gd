@@ -10,10 +10,11 @@ func _ready() -> void:
  
 func on_give_pressed():
 	canvus.can_click = false
-	if player.current_npc:
-		parent.icon = null
-		parent.disabled = true
-		if player.current_npc.interactable_type == 3:
-			player.current_npc.get_parent().queue_free()
+	#if player.current_npc:
+	parent.icon = null
+	parent.disabled = true
+	Global.used_item += 1
+	if player.current_npc and player.current_npc.interactable_type == 3:
+		player.current_npc.get_parent().queue_free()
 	queue_free()
  

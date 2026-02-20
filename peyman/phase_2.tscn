@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dt1n6acxbo265" path="res://peyman/bus.tscn" id="2_0a74f"]
 [ext_resource type="PackedScene" uid="uid://d23jopsr7dydp" path="res://peyman/interactable.tscn" id="3_xkp5u"]
+[ext_resource type="Script" uid="uid://cxf1nfs1dykd2" path="res://peyman/portal.gd" id="4_cs7nw"]
 [ext_resource type="Shader" uid="uid://4i0tqbcwvq0d" path="res://shader/cel_shader.gdshader" id="4_dhtjo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sfx4q"]
@@ -279,12 +280,6 @@ bind/64/pose = Transform3D(-99.97419, -1.7996911, 1.3864694, 1.4179764, -1.75007
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.9411765)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh1lp"]
-albedo_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_jbnqi"]
-size = Vector2(3, 3)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cs7nw"]
 render_priority = 0
 shader = ExtResource("4_dhtjo")
@@ -512,6 +507,15 @@ bind/64/pose = Transform3D(-99.97419, -1.7996911, 1.3864694, 1.4179764, -1.75007
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhtjo"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.9411765)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh1lp"]
+albedo_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jbnqi"]
+size = Vector2(3, 3)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cs7nw"]
+radius = 1.0
 
 [node name="phase_2" type="Node3D" unique_id=2070591614]
 
@@ -1024,29 +1028,16 @@ mesh = SubResource("BoxMesh_sh1lp")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="invis_wall2/inviswall/StaticBody3D" unique_id=439171345]
 shape = SubResource("BoxShape3D_jbnqi")
 
-[node name="wall1" parent="invis_wall2" unique_id=762628673 node_paths=PackedStringArray("portal", "shadow_fall") instance=ExtResource("3_xkp5u")]
+[node name="wall1" parent="invis_wall2" unique_id=762628673 instance=ExtResource("3_xkp5u")]
 transform = Transform3D(-0.08715578, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715578, -1.0011406, -0.20000005, 0.06545287)
 interactable_type = 2
 control_time = 4.0
-portal = NodePath("../portal")
-shadow_fall = NodePath("../Skeleton3D")
+portal = true
 
 [node name="Label3D" type="Label3D" parent="invis_wall2" unique_id=792284691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7897729, 0)
 billboard = 1
 text = "forming into mc shadow"
-
-[node name="portal" type="MeshInstance3D" parent="invis_wall2" unique_id=1460559570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.1, 0)
-visible = false
-material_override = SubResource("StandardMaterial3D_sh1lp")
-mesh = SubResource("PlaneMesh_jbnqi")
-
-[node name="Label3D2" type="Label3D" parent="invis_wall2/portal" unique_id=1924820046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18977287, 0)
-billboard = 1
-modulate = Color(1, 0.03137255, 0, 1)
-text = "portal"
 
 [node name="Skeleton3D" type="Skeleton3D" parent="invis_wall2" unique_id=88822158]
 transform = Transform3D(0.0050081606, -0.008655538, 3.783456e-10, 1.7763568e-17, -4.3711393e-10, -0.010000001, 0.008655538, 0.0050081606, -2.1891368e-10, 0, 0, -1.1920929e-07)
@@ -1511,6 +1502,26 @@ mesh = SubResource("ArrayMesh_0a74f")
 skin = SubResource("Skin_xkp5u")
 skeleton = NodePath("..")
 surface_material_override/0 = SubResource("StandardMaterial3D_dhtjo")
+
+[node name="protal" type="Area3D" parent="invis_wall2" unique_id=1752434852]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("4_cs7nw")
+
+[node name="portal" type="MeshInstance3D" parent="invis_wall2/protal" unique_id=1460559570]
+material_override = SubResource("StandardMaterial3D_sh1lp")
+mesh = SubResource("PlaneMesh_jbnqi")
+
+[node name="Label3D2" type="Label3D" parent="invis_wall2/protal/portal" unique_id=1924820046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18977287, 0)
+billboard = 1
+modulate = Color(1, 0.03137255, 0, 1)
+text = "portal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="invis_wall2/protal" unique_id=1515882786]
+shape = SubResource("SphereShape3D_cs7nw")
 
 [editable path="bus"]
 [editable path="bus/bus_col"]
