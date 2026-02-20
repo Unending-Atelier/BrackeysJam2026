@@ -21,6 +21,10 @@ func cant_move():
 	playback.travel("idle")
 	moving = false 
  
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("right"):
+		cant_move()
+
 #func _physics_process(delta: float) -> void:
 	##var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	##var direction = (transform.basis * Vector3(0, raw_input.y, -raw_input.x)).normalized()

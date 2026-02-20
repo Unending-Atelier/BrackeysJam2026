@@ -36,8 +36,10 @@ func on_body_entered(body: Node3D):
 		match interactable_type:
 			Global.types.item: 
 				#Global.mini_game_open.emit(item_type)
-				await get_tree().create_timer(1.0).timeout
+				canv.click_timer = 1.5
+				canv.can_click = false
 				player.playback.travel("attack")
+				await get_tree().create_timer(1.0).timeout
 				get_parent().queue_free()
  
 			Global.types.door:
@@ -50,19 +52,24 @@ func on_body_entered(body: Node3D):
 			Global.types.wall:
 				await get_tree().create_timer(1.0).timeout
 				if sf_animation_player: 
-					set_process(true)
+
 					sf_animation_player.play("sf")
 					await get_tree().create_timer(2.0).timeout
 					get_parent().queue_free()
  
 				if portal: 
-					Global.open_portal.emit()
+					Global.open_portal.emit(false)
+					await get_tree().create_timer(1.5).timeout
+					canv.fade()
+					await get_tree().create_timer(1.0).timeout
+					main.change_lvl(3)
  
 			Global.types.bus:
 				if active:
 					item_label.text = "end of phase 1"
 					await get_tree().create_timer(1.0).timeout
 					canv.fade()
+					player.cant_move()
 					await get_tree().create_timer(1.0).timeout
 					main.change_lvl(2)
  
@@ -73,15 +80,17 @@ func on_body_entered(body: Node3D):
 					canv.click_timer = 3.0
 					canv.can_click = false
 					set_deferred("monitoring", false)
+					set_process(true) 
 					await get_tree().create_timer(2.0).timeout
- 
-					if run_character: 
+					set_process(false) 
+					if run_character:
 						run_character.queue_free()
 					set_deferred("monitoring", true)
 					active = true
  
 func _process(delta: float) -> void:
 	if run_character: 
+		print(run_character)
 		run_character.position.x -= 0.08 
 
 func on_body_exited(body: Node3D):
