@@ -4,6 +4,10 @@ const MINI_GAME = preload("uid://dykenir4e746q")
 var mini_game: Control 
 @onready var parent: HBoxContainer = get_parent()
 @onready var canvus: CanvasLayer = parent.get_parent()
+@onready var reset_player: AudioStreamPlayer = $reset_player
+@onready var win_player: AudioStreamPlayer = $win_player
+@onready var lose_player: AudioStreamPlayer = $lose_player
+ 
 var win_times: int
 var lose_times: int
 var _interactable : Area3D 
@@ -33,6 +37,7 @@ func close(time: float = 0.1):
 	if mini_game: mini_game.hide()
 
 func on_ready_pressed():
+	reset_player.play()
 	if mini_game:
 		mini_game.finished = true
 		mini_game.queue_free()
@@ -48,11 +53,14 @@ var p_solved: int:
 
 func on_lvl_finish(win: bool, _message: String):
 	if win:
+		win_player.play()
 		p_solved += 1
 		if _interactable:
 			_interactable.set_deferred("monitoring", false)
 		close(2.0)
 		if _interactable: 
 			_interactable.get_parent().queue_free()
+	else:
+		lose_player.play()
 
  

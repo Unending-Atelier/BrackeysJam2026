@@ -5,17 +5,20 @@ var raycast_result: Dictionary
 var target : Node3D = null 
 const ICON = preload("uid://duni1mvsvffsl")
 var direction: float
+var footstep_timer = 0.0
+var footstep_interval = 0.4  # seconds between footsteps
 
 @export var raycast_length := 100
 @export var hide := false
 @export var inventory: HBoxContainer 
  
 var click_timer := 0.15
-@onready var can_click_timer: Timer = $inventory/can_click
 const ITEM_OPTIONS = preload("uid://doydrewf4v2n")
-  
 var inv_items: Array[Button]
+
+@onready var can_click_timer: Timer = $inventory/can_click
 @onready var hide_inv: Timer = $hide_inv
+@onready var footstep_player: AudioStreamPlayer = $footstep_player
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
 @onready var cam: Camera3D = get_tree().get_first_node_in_group("cam") 
 @onready var raycast: RayCast3D = get_tree().get_first_node_in_group("ray")
@@ -85,7 +88,7 @@ func _input(event: InputEvent) -> void:
 				elif collider.is_in_group("left"):
 					player.rig.rotation.y = 0
 					direction = +1 
- 
+  
 func _process(delta: float) -> void:
 	if hide: return 
  
@@ -96,7 +99,12 @@ func _process(delta: float) -> void:
 		if direction != 0:
 			player.velocity.x = direction * player.speed/2
 			player.move_and_slide()
+			footstep_timer -= delta
+			if footstep_timer <= 0:
+				footstep_player.play()
+				footstep_timer = footstep_interval
 		else:
+			footstep_timer = 0  # reset timer when stopped
 			player.velocity.x = move_toward(player.velocity.x, 0, player.speed/2)
 			player.move_and_slide()
  

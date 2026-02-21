@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://c4o214bo6lqmw"]
 
 [ext_resource type="Script" uid="uid://lqu1u6wnuhhb" path="res://peyman/raycast.gd" id="1_yluaj"]
+[ext_resource type="AudioStream" uid="uid://qxq5tacndepk" path="res://SFXs JAM BRACKEY/MENU/MENU SOUND.mp3" id="3_25e3j"]
 [ext_resource type="Script" uid="uid://llef2k6u2qpu" path="res://peyman/reset.gd" id="3_dl5tk"]
+[ext_resource type="AudioStream" uid="uid://83kaa66sashk" path="res://SFXs JAM BRACKEY/FOOTSTEPS/FOOTSTEP 1 (1).mp3" id="3_qa6yo"]
+[ext_resource type="AudioStream" uid="uid://cfv4q2bvuygy" path="res://SFXs JAM BRACKEY/FOOTSTEPS/FOOTSTEP 2 (2).mp3" id="4_25e3j"]
+[ext_resource type="AudioStream" uid="uid://bseadb648ys5f" path="res://SFXs JAM BRACKEY/PLYR W PLYR L/PLAYER WIN.mp3" id="4_sfype"]
+[ext_resource type="AudioStream" uid="uid://d3f11jkieso" path="res://SFXs JAM BRACKEY/PLYR W PLYR L/PLAYER LOSE.mp3" id="5_g06bv"]
+[ext_resource type="AudioStream" uid="uid://hmn4o6b56bji" path="res://SFXs JAM BRACKEY/FOOTSTEPS/FOOTSTEP 3 (3).mp3" id="5_qdsub"]
+[ext_resource type="AudioStream" uid="uid://bw48kfb5fftgg" path="res://SFXs JAM BRACKEY/FOOTSTEPS/FOOTSTEP 4 (4).mp3" id="6_sfype"]
 
 [sub_resource type="Animation" id="Animation_dl5tk"]
 length = 0.001
@@ -55,6 +62,13 @@ _data = {
 &"fade_out": SubResource("Animation_d2yjr")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g06bv"]
+streams_count = 4
+stream_0/stream = ExtResource("3_qa6yo")
+stream_1/stream = ExtResource("4_25e3j")
+stream_2/stream = ExtResource("5_qdsub")
+stream_3/stream = ExtResource("6_sfype")
+
 [node name="Canvus" type="CanvasLayer" unique_id=382159073 node_paths=PackedStringArray("inventory", "reset", "fade_player") groups=["canvus"]]
 script = ExtResource("1_yluaj")
 inventory = NodePath("inventory")
@@ -77,6 +91,18 @@ size_flags_horizontal = 3
 text = "reset"
 script = ExtResource("3_dl5tk")
 close_button = NodePath("../close")
+
+[node name="reset_player" type="AudioStreamPlayer" parent="HBoxContainer/reset" unique_id=1427621498]
+stream = ExtResource("3_25e3j")
+volume_db = -10.0
+
+[node name="win_player" type="AudioStreamPlayer" parent="HBoxContainer/reset" unique_id=457551641]
+stream = ExtResource("4_sfype")
+volume_db = -10.0
+
+[node name="lose_player" type="AudioStreamPlayer" parent="HBoxContainer/reset" unique_id=1700475613]
+stream = ExtResource("5_g06bv")
+volume_db = -10.0
 
 [node name="close" type="Button" parent="HBoxContainer" unique_id=615487753]
 layout_mode = 2
@@ -125,3 +151,7 @@ color = Color(0, 0, 0, 0)
 
 [node name="FadePlayer" type="AnimationPlayer" parent="fade" unique_id=1631187018]
 libraries/ = SubResource("AnimationLibrary_d2yjr")
+
+[node name="footstep_player" type="AudioStreamPlayer" parent="." unique_id=192681948]
+stream = SubResource("AudioStreamRandomizer_g06bv")
+volume_db = -15.0

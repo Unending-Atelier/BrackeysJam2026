@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://chufew2bknuis"
+path="res://.godot/imported/NPC TALKING LOW.mp3-65634b9ff285697a976e1901086db1cd.mp3str"
+
+[deps]
+
+source_file="res://SFXs JAM BRACKEY/NPC TALKING/NPC TALKING LOW.mp3"
+dest_files=["res://.godot/imported/NPC TALKING LOW.mp3-65634b9ff285697a976e1901086db1cd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

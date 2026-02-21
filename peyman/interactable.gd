@@ -20,8 +20,9 @@ class_name interactable
 @export var sf_animation_player: AnimationPlayer 
 @export var wall_line: String = ""
 @export var npc_type: int
-var player_fall := false 
 
+var player_fall := false 
+var run_speed := 0.08
 var bodies: Array[Node3D]
 
 func _ready() -> void:
@@ -34,6 +35,7 @@ func on_body_entered(body: Node3D):
 		if !bodies.has(body):
 			bodies.append(body)
  
+		body.npc_player.play()
 		body.current_npc = self
  
 		if control_time != 0:
@@ -114,11 +116,9 @@ func on_body_entered(body: Node3D):
 						run_character.queue_free()
 					set_deferred("monitoring", true)
 					active = true
- 
-var run_speed := 0.08
+
 func _process(delta: float) -> void:
 	if run_character: 
-		print(run_character)
 		run_character.global_position.x -= run_speed
 
 func on_body_exited(body: Node3D):

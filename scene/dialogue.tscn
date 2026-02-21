@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://c7jfxefpq4yw3"]
 
 [ext_resource type="Script" uid="uid://cor64xug1x771" path="res://peyman/lines.gd" id="1_gxfc3"]
+[ext_resource type="AudioStream" uid="uid://c4md2hi8y6ds3" path="res://SFXs JAM BRACKEY/NPC TALKING/NPC TALKING HIGH.mp3" id="2_e4bcg"]
 [ext_resource type="PackedScene" uid="uid://cerj3r6hdm2us" path="res://vfx/dialogue_effect.tscn" id="2_gxfc3"]
 [ext_resource type="PackedScene" uid="uid://o5nsrrtlmt2l" path="res://vfx/npc_talking_effect.tscn" id="3_dpdwr"]
+[ext_resource type="AudioStream" uid="uid://chufew2bknuis" path="res://SFXs JAM BRACKEY/NPC TALKING/NPC TALKING LOW.mp3" id="3_us57k"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bl67x"]
+streams_count = 2
+stream_0/stream = ExtResource("2_e4bcg")
+stream_1/stream = ExtResource("3_us57k")
 
 [node name="DialogueLayer" type="CanvasLayer" unique_id=270631232]
 process_mode = 3
@@ -49,6 +56,10 @@ text = "Name"
 [node name="close_timer" type="Timer" parent="BG" unique_id=1150340871 groups=["close_timer"]]
 wait_time = 2.0
 one_shot = true
+
+[node name="phone_type" type="AudioStreamPlayer" parent="BG" unique_id=1397578547]
+stream = SubResource("AudioStreamRandomizer_bl67x")
+volume_db = -5.0
 
 [node name="DialogueEffect" parent="." unique_id=587917184 instance=ExtResource("2_gxfc3")]
 position = Vector2(594, 327)

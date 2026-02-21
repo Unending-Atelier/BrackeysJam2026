@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://5xosi66gpi6n"
+path="res://.godot/imported/CLICK SOUND HIGH.mp3-d069a2ca75eecd078a6e7711807671fe.mp3str"
+
+[deps]
+
+source_file="res://SFXs JAM BRACKEY/CLICK SOUNDS/CLICK SOUND HIGH.mp3"
+dest_files=["res://.godot/imported/CLICK SOUND HIGH.mp3-d069a2ca75eecd078a6e7711807671fe.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

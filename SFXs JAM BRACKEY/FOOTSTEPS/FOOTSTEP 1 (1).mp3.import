@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://83kaa66sashk"
+path="res://.godot/imported/FOOTSTEP 1 (1).mp3-616ec3437dc917b3d554be14e7af5d5d.mp3str"
+
+[deps]
+
+source_file="res://SFXs JAM BRACKEY/FOOTSTEPS/FOOTSTEP 1 (1).mp3"
+dest_files=["res://.godot/imported/FOOTSTEP 1 (1).mp3-616ec3437dc917b3d554be14e7af5d5d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

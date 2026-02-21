@@ -12,7 +12,8 @@ extends Node3D
 @export var PHASE_4_music : AudioStream
 var current_phase : Node3D
 @export var NEW_STANDARD_MATERIAL_3D: StandardMaterial3D
- 
+@export var WIND_SOUND_HIGH_LOOP : AudioStream
+
 func _ready() -> void:
 	change_lvl(1)
 
@@ -47,5 +48,6 @@ func change_lvl(type: int):
 	canv.fade(false)
 	add_child(cur_phase)
 	current_phase = cur_phase
+	player.wind_player.play()
 	player.cant_move()
 	player.global_position = Vector3.ZERO

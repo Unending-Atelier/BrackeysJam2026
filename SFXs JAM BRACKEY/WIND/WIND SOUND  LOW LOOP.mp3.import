@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b2yiiiui882ou"
+path="res://.godot/imported/WIND SOUND  LOW LOOP.mp3-136e705f64b5998f09520ff8857d3fa9.mp3str"
+
+[deps]
+
+source_file="res://SFXs JAM BRACKEY/WIND/WIND SOUND  LOW LOOP.mp3"
+dest_files=["res://.godot/imported/WIND SOUND  LOW LOOP.mp3-136e705f64b5998f09520ff8857d3fa9.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
