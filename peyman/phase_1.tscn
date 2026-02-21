@@ -411,6 +411,7 @@ shape = SubResource("BoxShape3D_78lp7")
 transform = Transform3D(-0.08715578, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715578, -10.001141, -0.20000005, 0.06545287)
 interactable_type = 2
 sf_animation_player = NodePath("AnimationPlayer")
+wall_line = "...?"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="invis_wall/wall1" unique_id=1528005908]
 libraries/ = SubResource("AnimationLibrary_sfx4q")

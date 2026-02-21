@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cia8vxq8p4a00" path="res://asset/placeholder_character.glb" id="1_fhvhr"]
 [ext_resource type="PackedScene" uid="uid://4swy7jed3gm0" path="res://peyman/puzzle.tscn" id="2_14nsb"]
 [ext_resource type="Script" uid="uid://cxf1nfs1dykd2" path="res://peyman/portal.gd" id="3_8kef2"]
+[ext_resource type="PackedScene" uid="uid://d23jopsr7dydp" path="res://peyman/interactable.tscn" id="4_14nsb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh1lp"]
 albedo_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
@@ -12,6 +13,12 @@ size = Vector2(3, 3)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cs7nw"]
 radius = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_8kef2"]
+size = Vector3(8.52, 4.23, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wjal8"]
+size = Vector3(8.52, 4.23, 1)
 
 [node name="phase3" type="Node3D" unique_id=1490695213]
 
@@ -126,8 +133,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
 [node name="puzzle2" parent="." unique_id=520810276 instance=ExtResource("2_14nsb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
 
-[node name="puzzle3" parent="." unique_id=914468487 instance=ExtResource("2_14nsb")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, 0)
+[node name="interactable" parent="puzzle2" index="0" unique_id=242130539]
+npc_type = 1
 
 [node name="protal" type="Area3D" parent="." unique_id=969026535]
 collision_layer = 0
@@ -150,10 +157,42 @@ text = "portal"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="protal" unique_id=452527964]
 shape = SubResource("SphereShape3D_cs7nw")
 
+[node name="house" type="Node3D" parent="." unique_id=1153562680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.8, 4.3915997)
+
+[node name="leftwall" type="MeshInstance3D" parent="house" unique_id=604508464]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.8, 0, -3.8)
+mesh = SubResource("BoxMesh_8kef2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="house/leftwall" unique_id=263581830]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="house/leftwall/StaticBody3D" unique_id=387695550]
+shape = SubResource("BoxShape3D_wjal8")
+
+[node name="wall1" parent="house" unique_id=1228601549 instance=ExtResource("4_14nsb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.246789, -1.8, -4.3915997)
+interactable_type = 2
+wall_line = "It’s him! I better follow him. He might know the way out!"
+
+[node name="house2" type="Node3D" parent="." unique_id=1041724441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 1.8, 4.3915997)
+
+[node name="leftwall" type="MeshInstance3D" parent="house2" unique_id=1512778207]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.8, 0, -3.8)
+mesh = SubResource("BoxMesh_8kef2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="house2/leftwall" unique_id=1679733767]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="house2/leftwall/StaticBody3D" unique_id=1834696052]
+shape = SubResource("BoxShape3D_wjal8")
+
+[node name="wall1" parent="house2" unique_id=2061254203 instance=ExtResource("4_14nsb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3467884, -1.8, -4.3915997)
+interactable_type = 2
+wall_line = "It’s him! I better follow him. He might know the way out!"
+
 [editable path="placeholder_character"]
 [editable path="puzzle1"]
 [editable path="puzzle1/placeholder_character2"]
 [editable path="puzzle2"]
 [editable path="puzzle2/placeholder_character2"]
-[editable path="puzzle3"]
-[editable path="puzzle3/placeholder_character2"]
