@@ -4,7 +4,7 @@ extends AudioStreamPlayer
 var _tween : Tween
  
 func _ready() -> void:
-	bus = "Music"
+	#bus = "Music"
 	set_linear_volume(0)
 	process_mode = Node.PROCESS_MODE_ALWAYS
  

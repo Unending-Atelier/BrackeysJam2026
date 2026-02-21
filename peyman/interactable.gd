@@ -19,8 +19,11 @@ class_name interactable
 @export var portal := false 
 @export var sf_animation_player: AnimationPlayer 
 @export var wall_line: String = ""
-var player_fall := false 
 @export var npc_type: int
+var player_fall := false 
+
+var bodies: Array[Node3D]
+
 func _ready() -> void:
 	set_process(false)
 	body_entered.connect(on_body_entered)
@@ -28,6 +31,9 @@ func _ready() -> void:
  
 func on_body_entered(body: Node3D):
 	if body.is_in_group("player"):
+		if !bodies.has(body):
+			bodies.append(body)
+ 
 		if control_time != 0:
 			canv.click_timer = control_time
 			canv.can_click = false
@@ -53,7 +59,9 @@ func on_body_entered(body: Node3D):
 					Global.line.emit("You wanna go back to the other world already? Didn’t you just get here? Well, I guess you’re in luck, pal. I just so happen to have 2 portal device pieces in my pocket. Win my game twice, and you’ll be back there in no time.", 2, global_position, 4.0)
 				else:
 					Global.line.emit("Congrats! Here’s the first piece of the thingamajig. Ready for Round 2?", 2, global_position, 4.0)
-				Global.mini_game_open.emit(self)
+				await get_tree().create_timer(3.0).timeout
+				if not bodies.is_empty():
+					Global.mini_game_open.emit(self)
  
 			Global.types.wall:
 				if wall_line != "": 
@@ -104,6 +112,7 @@ func _process(delta: float) -> void:
 
 func on_body_exited(body: Node3D):
 	if body.is_in_group("player"):
+		bodies.erase(body)
 		match interactable_type:
 			Global.types.item:
 				Global.mini_game_close.emit()
