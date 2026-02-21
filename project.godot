@@ -20,6 +20,11 @@ config/icon="res://icon.svg"
 Global="*uid://dvc6xdwsy8c1s"
 Music="*uid://bydsbnx8vcobi"
 
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_width"
+
 [input]
 
 move_right={
