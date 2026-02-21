@@ -11,15 +11,16 @@ class_name interactable
 @onready var canv: CanvasLayer = get_tree().get_first_node_in_group("canvus") 
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
 @onready var main: Node3D = get_tree().get_first_node_in_group("main") 
+  
 @onready var delay: Timer = $delay
 @export var active := true
 
 @export var run_character: Node3D
 @export var portal := false 
 @export var sf_animation_player: AnimationPlayer 
-  
+@export var wall_line: String = ""
 var player_fall := false 
-
+@export var npc_type: int
 func _ready() -> void:
 	set_process(false)
 	body_entered.connect(on_body_entered)
@@ -47,12 +48,18 @@ func on_body_entered(body: Node3D):
 				canv.show_inv(true)
  
 			Global.types.npc:
+				body.cant_move()
+				if npc_type == 0:
+					Global.line.emit("You wanna go back to the other world already? Didn’t you just get here? Well, I guess you’re in luck, pal. I just so happen to have 2 portal device pieces in my pocket. Win my game twice, and you’ll be back there in no time.", 2, global_position, 4.0)
+				else:
+					Global.line.emit("Congrats! Here’s the first piece of the thingamajig. Ready for Round 2?", 2, global_position, 4.0)
 				Global.mini_game_open.emit(self)
  
 			Global.types.wall:
+				if wall_line != "": 
+					Global.line.emit(wall_line)
 				await get_tree().create_timer(1.0).timeout
 				if sf_animation_player: 
-
 					sf_animation_player.play("sf")
 					await get_tree().create_timer(2.0).timeout
 					get_parent().queue_free()
@@ -60,8 +67,9 @@ func on_body_entered(body: Node3D):
 				if portal: 
 					Global.open_portal.emit(false)
 					await get_tree().create_timer(1.5).timeout
+					Global.line.emit("Ahhhh!!")
 					canv.fade()
-					await get_tree().create_timer(1.0).timeout
+					await get_tree().create_timer(2.0).timeout
 					main.change_lvl(3)
  
 			Global.types.bus:
@@ -81,6 +89,7 @@ func on_body_entered(body: Node3D):
 					canv.can_click = false
 					set_deferred("monitoring", false)
 					set_process(true) 
+					Global.line.emit("Hey! That’s MY hat!")
 					await get_tree().create_timer(2.0).timeout
 					set_process(false) 
 					if run_character:
@@ -103,6 +112,7 @@ func on_body_exited(body: Node3D):
 				canv.show_inv(false)
 			Global.types.npc:
 				body.current_npc = null
+				Global.close_line.emit()
  
 func on_item_queue(type: int):
 	if interactable_type == Global.types.item and type == item_type:

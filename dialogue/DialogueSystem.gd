@@ -1,6 +1,6 @@
 # Reference: https://www.youtube.com/watch?v=htF390FO1Mg&t=485s
 extends CanvasLayer
-
+ 
 @export_file("*.json") var jsonsrc
 @onready var char_text = $BG/Text
 @onready var char_nane = $BG/Name
@@ -23,7 +23,7 @@ func get_json(src: String):
 func load_block(block : Dictionary):
 	if block.has("text"): char_text.text = block["text"]
 	if block.has("name"): char_nane.text = block["name"]
-	
+ 
 	if block.has("next"):
 		var key = block["next"]
 		next_block = scene_script[key]

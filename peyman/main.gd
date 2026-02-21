@@ -13,7 +13,7 @@ extends Node3D
 var current_phase : Node3D
  
 func _ready() -> void:
-	change_lvl(1)
+	change_lvl(3)
 
 func change_lvl(type: int):
 	if current_phase:
@@ -24,17 +24,20 @@ func change_lvl(type: int):
 		1: 
 			canv.pop_item(0)
 			cur_phase = PHASE_1.instantiate()
-			Music.play_track(PHASE_1_music)
+			Music.play_track(PHASE_1_music, 0.5)
 
 		2: 
 			cur_phase = PHASE_2.instantiate()
-			Music.play_track(PHASE_2_music)
+			Music.play_track(PHASE_2_music, 0.3)
 		3:
 			cur_phase = PHASE_3.instantiate()
-			Music.play_track(PHASE_3_music)
+			Music.play_track(PHASE_3_music, 0.4)
 			canv.pop_item(1)
 			canv.pop_item(2)
 			canv.pop_item(3)
+			player.cant_move()
+			Global.line.emit("What the–? …What is this place?")
+ 
 		4:
 			pass
  

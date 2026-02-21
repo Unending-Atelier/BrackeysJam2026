@@ -14,13 +14,12 @@ size = Vector2(26, 594)
 
 [node name="Mini_Game" type="Panel" unique_id=601668347 node_paths=PackedStringArray("areas", "grid_container", "can_click_timer")]
 anchors_preset = -1
-anchor_left = 0.3854167
-anchor_top = 0.2978395
-anchor_right = 0.6215278
-anchor_bottom = 0.6978395
-offset_top = 1.5258789e-05
+anchor_left = 0.3967014
+anchor_top = 0.28858024
+anchor_right = 0.6328125
+anchor_bottom = 0.6885803
 offset_right = 407.99988
-offset_bottom = 388.80002
+offset_bottom = 388.8
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)

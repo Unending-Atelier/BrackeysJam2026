@@ -64,10 +64,10 @@ fade_player = NodePath("fade/FadePlayer")
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1703553742]
 anchors_preset = -1
 anchor_left = 0.4565972
-anchor_top = 0.24228396
+anchor_top = 0.7268519
 anchor_right = 0.5434028
-anchor_bottom = 0.30401236
-offset_bottom = -1.5258789e-05
+anchor_bottom = 0.77469134
+offset_top = -3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
