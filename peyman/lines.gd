@@ -5,8 +5,11 @@ extends ColorRect
 @export var close_timer: Timer 
 @export var dialogue_effect: CPUParticles2D 
 @export var npc_talking_effect: CPUParticles2D 
+
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
 @onready var cam: Camera3D = get_tree().get_first_node_in_group("cam") 
+@onready var phone_type: AudioStreamPlayer = $phone_type
+ 
 var _typing_time : float
 var _lines 
 var _current_line : int 
@@ -61,6 +64,13 @@ func _next_line() -> void:
 		_typing_time += get_process_delta_time()
 		@warning_ignore("narrowing_conversion")
 		_dialouge.visible_characters = 90 * _typing_time
+		
+		if not phone_type.playing:
+			phone_type.pitch_scale = randf_range(0.95, 1.05) # add variation
+			phone_type.play()
+ 
 		await get_tree().process_frame
 		
+	phone_type.stop()
+ 
 	finished_typing.emit() 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bseadb648ys5f"
+path="res://.godot/imported/PLAYER WIN.mp3-6322569a1fa684d8c06ec76d984beb2e.mp3str"
+
+[deps]
+
+source_file="res://SFXs JAM BRACKEY/PLYR W PLYR L/PLAYER WIN.mp3"
+dest_files=["res://.godot/imported/PLAYER WIN.mp3-6322569a1fa684d8c06ec76d984beb2e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

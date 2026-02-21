@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c4md2hi8y6ds3"
+path="res://.godot/imported/NPC TALKING HIGH.mp3-ca492ae818781c3a32980ce3216c6219.mp3str"
+
+[deps]
+
+source_file="res://SFXs JAM BRACKEY/NPC TALKING/NPC TALKING HIGH.mp3"
+dest_files=["res://.godot/imported/NPC TALKING HIGH.mp3-ca492ae818781c3a32980ce3216c6219.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
