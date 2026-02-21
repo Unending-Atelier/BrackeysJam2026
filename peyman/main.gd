@@ -5,15 +5,16 @@ extends Node3D
 @export var PHASE_1: PackedScene
 @export var PHASE_2: PackedScene
 @export var PHASE_3: PackedScene
-
+@export var PHASE_4: PackedScene
 @export var PHASE_1_music : AudioStream
 @export var PHASE_2_music : AudioStream
 @export var PHASE_3_music : AudioStream
-
+@export var PHASE_4_music : AudioStream
 var current_phase : Node3D
+@export var NEW_STANDARD_MATERIAL_3D: StandardMaterial3D
  
 func _ready() -> void:
-	change_lvl(3)
+	change_lvl(1)
 
 func change_lvl(type: int):
 	if current_phase:
@@ -29,19 +30,22 @@ func change_lvl(type: int):
 		2: 
 			cur_phase = PHASE_2.instantiate()
 			Music.play_track(PHASE_2_music, 0.3)
+ 
 		3:
+			player.surface.set_surface_override_material(0, NEW_STANDARD_MATERIAL_3D)
 			cur_phase = PHASE_3.instantiate()
 			Music.play_track(PHASE_3_music, 0.4)
-			canv.pop_item(1)
 			canv.pop_item(2)
 			canv.pop_item(3)
-			player.cant_move()
 			Global.line.emit("What the–? …What is this place?")
  
 		4:
-			pass
+			player.surface.set_surface_override_material(0, null)
+			cur_phase = PHASE_4.instantiate()
+			Music.play_track(PHASE_4_music, 0.3)
  
 	canv.fade(false)
 	add_child(cur_phase)
 	current_phase = cur_phase
+	player.cant_move()
 	player.global_position = Vector3.ZERO

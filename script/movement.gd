@@ -16,7 +16,8 @@ var fall := false
 @onready var animation_tree: AnimationTree = $AnimationTree 
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
 @onready var arm: SpringArm3D = $SpringArm3D
- 
+@onready var surface: MeshInstance3D = $placeholder_character/Armature_006/Skeleton3D/Alpha_Surface_006
+
 func cant_move():
 	playback.travel("idle")
 	moving = false 

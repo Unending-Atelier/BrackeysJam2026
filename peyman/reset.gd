@@ -43,7 +43,7 @@ func on_ready_pressed():
 var p_solved: int:
 	set(value):
 		p_solved = value
-		if p_solved >= 3:
+		if p_solved >= 2:
 			canvus.show_inv(true)
 
 func on_lvl_finish(win: bool, _message: String):

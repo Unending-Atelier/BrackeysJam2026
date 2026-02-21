@@ -34,6 +34,8 @@ func on_body_entered(body: Node3D):
 		if !bodies.has(body):
 			bodies.append(body)
  
+		body.current_npc = self
+ 
 		if control_time != 0:
 			canv.click_timer = control_time
 			canv.can_click = false
@@ -50,8 +52,16 @@ func on_body_entered(body: Node3D):
 				get_parent().queue_free()
  
 			Global.types.door:
-				body.current_npc = self
-				canv.show_inv(true)
+				if run_character:
+					run_speed *= 0.4
+					set_process(true) 
+					await get_tree().create_timer(1.5).timeout
+					set_process(false)
+					run_character.queue_free()
+					await get_tree().create_timer(3.0).timeout
+					canv.fade(true, true)
+				else:
+					canv.show_inv(true)
  
 			Global.types.npc:
 				body.cant_move()
@@ -59,7 +69,7 @@ func on_body_entered(body: Node3D):
 					Global.line.emit("You wanna go back to the other world already? Didn’t you just get here? Well, I guess you’re in luck, pal. I just so happen to have 2 portal device pieces in my pocket. Win my game twice, and you’ll be back there in no time.", 2, global_position, 4.0)
 				else:
 					Global.line.emit("Congrats! Here’s the first piece of the thingamajig. Ready for Round 2?", 2, global_position, 4.0)
-				await get_tree().create_timer(3.0).timeout
+				await get_tree().create_timer(2.0).timeout
 				if not bodies.is_empty():
 					Global.mini_game_open.emit(self)
  
@@ -105,10 +115,11 @@ func on_body_entered(body: Node3D):
 					set_deferred("monitoring", true)
 					active = true
  
+var run_speed := 0.08
 func _process(delta: float) -> void:
 	if run_character: 
 		print(run_character)
-		run_character.position.x -= 0.08 
+		run_character.global_position.x -= run_speed
 
 func on_body_exited(body: Node3D):
 	if body.is_in_group("player"):
