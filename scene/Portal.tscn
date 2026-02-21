@@ -1,19 +1,57 @@
 [gd_scene format=3 uid="uid://b2mdy4sj2srcj"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_m8df7"]
-size = Vector3(0.1, 2, 1)
+[ext_resource type="Shader" uid="uid://3ln34d4n70e" path="res://shader/portal_shader.gdshader" id="1_ktdcm"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kdtv5"]
+orientation = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_78wey"]
+render_priority = 0
+shader = ExtResource("1_ktdcm")
+shader_parameter/size = 0.5
+shader_parameter/size_inner = 0.23000000766512
+shader_parameter/portalFrameColor = Color(0.25490198, 0, 0.8627451, 1)
+shader_parameter/portalHighlightColor = Color(1, 0, 0, 1)
+shader_parameter/inner = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m8df7"]
 size = Vector3(0.6843262, 2.0058594, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktdcm"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.09301212, 0.33048874, 0.9999961, 0.4862745)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kdtv5"]
+material = SubResource("StandardMaterial3D_ktdcm")
+
+[sub_resource type="Curve" id="Curve_78wey"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Portal" type="Node3D" unique_id=1243503587]
 
 [node name="Box" type="MeshInstance3D" parent="." unique_id=1972315858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0113007, 0)
-mesh = SubResource("BoxMesh_m8df7")
+mesh = SubResource("PlaneMesh_kdtv5")
+surface_material_override/0 = SubResource("ShaderMaterial_78wey")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=927580029]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=151644137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2972412, 1.0102723, 0)
 shape = SubResource("BoxShape3D_m8df7")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=16226455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0395472, 0)
+preprocess = 3.0
+fixed_fps = 60
+mesh = SubResource("SphereMesh_kdtv5")
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 90.0
+gravity = Vector3(0, 3, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+scale_amount_curve = SubResource("Curve_78wey")
