@@ -113,7 +113,8 @@ func update_raycast_target() -> Dictionary:
 		}
 	return {}
  
-func fade(fade: bool = true):
+func fade(fade: bool = true, slow: bool = false):
+	if slow: fade_player.speed_scale = 0.3
 	if fade:
 		fade_player.play("fade")
 	else:

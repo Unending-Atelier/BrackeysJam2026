@@ -3,16 +3,35 @@
 [ext_resource type="PackedScene" uid="uid://cia8vxq8p4a00" path="res://asset/placeholder_character.glb" id="1_fhvhr"]
 [ext_resource type="PackedScene" uid="uid://4swy7jed3gm0" path="res://peyman/puzzle.tscn" id="2_14nsb"]
 [ext_resource type="Script" uid="uid://cxf1nfs1dykd2" path="res://peyman/portal.gd" id="3_8kef2"]
+[ext_resource type="Shader" path="res://shader/portal_shader.gdshader" id="4_8kef2"]
 [ext_resource type="PackedScene" uid="uid://d23jopsr7dydp" path="res://peyman/interactable.tscn" id="4_14nsb"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh1lp"]
-albedo_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_jbnqi"]
-size = Vector2(3, 3)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cs7nw"]
 radius = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wjal8"]
+orientation = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_25hel"]
+render_priority = 0
+shader = ExtResource("4_8kef2")
+shader_parameter/size = 0.5
+shader_parameter/size_inner = 0.23000000766512
+shader_parameter/portalFrameColor = Color(0.25490198, 0, 0.8627451, 1)
+shader_parameter/portalHighlightColor = Color(1, 0, 0, 1)
+shader_parameter/inner = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktdcm"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.09301212, 0.33048874, 0.9999961, 0.4862745)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lct76"]
+material = SubResource("StandardMaterial3D_ktdcm")
+
+[sub_resource type="Curve" id="Curve_ldg0f"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_8kef2"]
 size = Vector3(8.52, 4.23, 1)
@@ -143,19 +162,27 @@ monitoring = false
 monitorable = false
 script = ExtResource("3_8kef2")
 
-[node name="portal" type="MeshInstance3D" parent="protal" unique_id=1626685893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = SubResource("StandardMaterial3D_sh1lp")
-mesh = SubResource("PlaneMesh_jbnqi")
-
-[node name="Label3D2" type="Label3D" parent="protal/portal" unique_id=1197500285]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18977287, 0)
-billboard = 1
-modulate = Color(1, 0.03137255, 0, 1)
-text = "portal"
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="protal" unique_id=452527964]
 shape = SubResource("SphereShape3D_cs7nw")
+
+[node name="Box" type="MeshInstance3D" parent="protal" unique_id=1713305678]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.11130065, 0)
+mesh = SubResource("PlaneMesh_wjal8")
+surface_material_override/0 = SubResource("ShaderMaterial_25hel")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="protal/Box" unique_id=1018902484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028246522, 0)
+preprocess = 3.0
+fixed_fps = 60
+mesh = SubResource("SphereMesh_lct76")
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 90.0
+gravity = Vector3(0, 3, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+scale_amount_curve = SubResource("Curve_ldg0f")
 
 [node name="house" type="Node3D" parent="." unique_id=1153562680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.8, 4.3915997)

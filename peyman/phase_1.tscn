@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dt1n6acxbo265" path="res://peyman/bus.tscn" id="2_d4yay"]
 [ext_resource type="PackedScene" uid="uid://cia8vxq8p4a00" path="res://asset/placeholder_character.glb" id="3_r8bn6"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d4yay"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_78lp7"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.13333334)
@@ -390,6 +392,9 @@ bones/60/rotation = Quaternion(0.012167119, 0.24365729, 0.96930707, -0.030447751
 bones/61/rotation = Quaternion(-0.47761914, -0.06964999, 0.00019597111, 0.87580186)
 bones/62/rotation = Quaternion(0.79018396, 0.010815368, -0.0003255196, 0.6127742)
 bones/63/rotation = Quaternion(0.3197554, 0.031725295, 0.0134603195, 0.9468731)
+
+[node name="Alpha_Surface_006" parent="bus/placeholder_character2/Armature_006/Skeleton3D" index="0" unique_id=1405525972]
+surface_material_override/0 = SubResource("StandardMaterial3D_d4yay")
 
 [node name="AnimationPlayer" parent="bus/placeholder_character2" index="1" unique_id=189657303]
 autoplay = &"run"
