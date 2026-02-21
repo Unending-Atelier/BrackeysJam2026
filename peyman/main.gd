@@ -2,12 +2,16 @@ extends Node3D
  
 @onready var canv: CanvasLayer = get_tree().get_first_node_in_group("canvus") 
 @onready var player: Node3D = get_tree().get_first_node_in_group("player") 
-const PHASE_1 = preload("uid://bv84eg0km1v5c")
-const PHASE_2 = preload("uid://d4cthlhaihdcp")
-const PHASE_3 = preload("uid://kkqu8ixnwxva")
+@export var PHASE_1: PackedScene
+@export var PHASE_2: PackedScene
+@export var PHASE_3: PackedScene
+
+@export var PHASE_1_music : AudioStream
+@export var PHASE_2_music : AudioStream
+@export var PHASE_3_music : AudioStream
 
 var current_phase : Node3D
-#
+ 
 func _ready() -> void:
 	change_lvl(1)
 
@@ -20,10 +24,14 @@ func change_lvl(type: int):
 		1: 
 			canv.pop_item(0)
 			cur_phase = PHASE_1.instantiate()
+			Music.play_track(PHASE_1_music)
 
-		2: cur_phase = PHASE_2.instantiate()
+		2: 
+			cur_phase = PHASE_2.instantiate()
+			Music.play_track(PHASE_2_music)
 		3:
 			cur_phase = PHASE_3.instantiate()
+			Music.play_track(PHASE_3_music)
 			canv.pop_item(1)
 			canv.pop_item(2)
 			canv.pop_item(3)
