@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dn5vcci7yv2a4"]
+
+[ext_resource type="Shader" uid="uid://3ln34d4n70e" path="res://shader/portal_shader.gdshader" id="1_23ex1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edvmt"]
+render_priority = 0
+shader = ExtResource("1_23ex1")
+shader_parameter/size = 0.5
+shader_parameter/size_inner = 0.2
+shader_parameter/portalFrameColor = Color(0.20908228, 1.3476611e-05, 0.84556246, 1)
+shader_parameter/portalHighlightColor = Color(0.4043317, 0.001918973, 0.6983703, 1)
+shader_parameter/inner = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_t4a4m"]
+material = SubResource("ShaderMaterial_edvmt")
+
+[node name="KcPortal" type="Node3D" unique_id=1455325292]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=904232404]
+mesh = SubResource("PlaneMesh_t4a4m")
