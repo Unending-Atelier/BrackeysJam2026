@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://v2ii201uly3p"]
+
+[ext_resource type="PackedScene" uid="uid://cf2xn48dycap3" path="res://asset/house.fbx" id="1_atexv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atexv"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.33333334, 0.33333334, 0.33333334, 0.7058824)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjqwo"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.33333334, 0.33333334, 0.33333334, 0.7058824)
+
+[node name="house" unique_id=825630457 instance=ExtResource("1_atexv")]
+
+[node name="Cone" parent="." index="0" unique_id=1683620011]
+surface_material_override/0 = SubResource("StandardMaterial3D_atexv")
+
+[node name="Cube" parent="." index="1" unique_id=1478645324]
+surface_material_override/0 = SubResource("StandardMaterial3D_vjqwo")

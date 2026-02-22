@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dhpii1m1r8aff"]
+
+[ext_resource type="Shader" uid="uid://bqwdh1utocwit" path="res://shader/sky_shader.gdshader" id="1_objlr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i81d1"]
+shader = ExtResource("1_objlr")
+shader_parameter/skyColor = Color(7.2196127e-07, 0.23540321, 0.29398042, 1)
+
+[sub_resource type="Sky" id="Sky_axard"]
+sky_material = SubResource("ShaderMaterial_i81d1")
+
+[sub_resource type="Environment" id="Environment_cl6bv"]
+background_mode = 2
+sky = SubResource("Sky_axard")
+
+[node name="Sky" type="WorldEnvironment" unique_id=403531173]
+environment = SubResource("Environment_cl6bv")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cup1yhwr7r561"]
+
+[ext_resource type="PackedScene" uid="uid://bhhqmhvauxudp" path="res://asset/bus.fbx" id="1_l2fm7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l2fm7"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.33333334, 0.33333334, 0.33333334, 0.7058824)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxuom"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.33333334, 0.33333334, 0.33333334, 0.7058824)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xosmo"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.33333334, 0.33333334, 0.33333334, 0.7058824)
+
+[node name="bus" unique_id=267221085 instance=ExtResource("1_l2fm7")]
+
+[node name="Cube" parent="." index="0" unique_id=1739260323]
+surface_material_override/0 = SubResource("StandardMaterial3D_l2fm7")
+
+[node name="Cylinder" parent="." index="1" unique_id=2045189346]
+surface_material_override/0 = SubResource("StandardMaterial3D_jxuom")
+
+[node name="Cylinder_001" parent="." index="2" unique_id=1924841877]
+surface_material_override/0 = SubResource("StandardMaterial3D_xosmo")

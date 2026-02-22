@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dcl2tkcr66jtv" path="res://vfx/npc_talking_effect.gd" id="2_efps8"]
 
 [sub_resource type="Curve" id="Curve_3ggy3"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5159575, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.4893617, 0.516854), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [node name="NpcTalkingEffect" type="CPUParticles2D" unique_id=1892346275]
@@ -17,4 +17,5 @@ gravity = Vector2(0, 0)
 initial_velocity_min = 200.0
 initial_velocity_max = 200.0
 scale_amount_curve = SubResource("Curve_3ggy3")
+color = Color(1, 1, 1, 0.42352942)
 script = ExtResource("2_efps8")
