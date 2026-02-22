@@ -41,6 +41,7 @@ func change_lvl(type: int):
 			Global.line.emit("What the–? …What is this place?")
  
 		4:
+			canv.show_inv(false)
 			player.surface.set_surface_override_material(0, null)
 			cur_phase = PHASE_4.instantiate()
 			Music.play_track(PHASE_4_music, 0.3)
