@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dykenir4e746q"]
 
 [ext_resource type="Script" uid="uid://542fum4efkft" path="res://peyman/grid_puzzle.gd" id="1_gnsrf"]
+[ext_resource type="Texture2D" uid="uid://dlon3vob5xyx" path="res://asset/image (9).png" id="1_tyrdi"]
 [ext_resource type="Texture2D" uid="uid://g6o7jfqy7gib" path="res://peyman/new_placeholder_texture_2d.tres" id="2_yh43b"]
 [ext_resource type="Script" uid="uid://bsliknx0wt3uy" path="res://peyman/button_script.gd" id="3_skfew"]
 [ext_resource type="Script" uid="uid://dweniqqxaoxwo" path="res://peyman/area_script.gd" id="5_bdnav"]
@@ -8,6 +9,9 @@
 [sub_resource type="Theme" id="Theme_ki7nu"]
 Button/colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
 Button/colors/icon_disabled_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p2lam"]
+texture = ExtResource("1_tyrdi")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q17rd"]
 size = Vector2(26, 594)
@@ -24,6 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
 theme = SubResource("Theme_ki7nu")
+theme_override_styles/panel = SubResource("StyleBoxTexture_p2lam")
 script = ExtResource("1_gnsrf")
 areas = NodePath("areas")
 grid_container = NodePath("GridContainer")
