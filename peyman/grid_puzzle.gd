@@ -19,13 +19,17 @@ var _red := false
 var area_array : Array[Area2D] 
 
 const CHARACTER_BODY_2D = preload("uid://fin114ge735d")
-const NEW_PLACEHOLDER_TEXTURE_2D = preload("uid://g6o7jfqy7gib")
-const ICON = preload("uid://duni1mvsvffsl")
+   
+const ICON_Blue = preload("uid://cgywwciyy8oxj")
+const ICON_RED = preload("uid://bi483lqxswarq")
+const PLACEHOLDER = preload("uid://d3myax53helhc")
 
 func _ready() -> void:
 	for child in grid_container.get_children():
 		if child is Button:
 			child.pressed.connect(on_button_pressed.bind(child))
+			child.flat = true
+			child.icon = PLACEHOLDER
  
 	await get_tree().create_timer(0.1).timeout
 	for area in areas.get_children():
@@ -101,7 +105,7 @@ func on_button_pressed(child: Button, red: bool = false):
  
 	if red: 
 		_red = true
-		child.icon = ICON
+		child.icon = ICON_RED
 		child.modulate = Color.RED
 		child.done = true
 		if body: body.queue_free()
@@ -109,7 +113,7 @@ func on_button_pressed(child: Button, red: bool = false):
 	if can_click and not red: 
 		_red = false 
 		child.done = true 
-		child.icon = ICON
+		child.icon = ICON_Blue
 		red_found = false 
 		can_click = false
 		if body: body.queue_free()

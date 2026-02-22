@@ -3,10 +3,12 @@ extends CanvasLayer
 var mouse_pos: Vector2
 var raycast_result: Dictionary
 var target : Node3D = null 
-const ICON = preload("uid://duni1mvsvffsl")
+ 
 var direction: float
 var footstep_timer = 0.0
 var footstep_interval = 0.4  # seconds between footsteps
+ 
+const ICON = preload("uid://cx6nx07cleowx")
 
 @export var raycast_length := 100
 @export var hide := false
